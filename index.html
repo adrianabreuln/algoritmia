@@ -6199,13 +6199,95 @@ function bankRows(){
 }
 function studyExercise(){let x=courses[topic].exercises[idx],k="e"+topic+"-"+idx;let cur=state.drafts[k]??x.starter;let r=state.results[k],related=courses[topic].lessons.map((l,i)=>[l.title,i]).filter(([_,i])=>linked(courses[topic],i)===idx);
 const origin=lessonOrigin(),pair=currentPair();
-return `<div class="reader"><a class="backlink" href="${pair?href("parejas",pair.n):origin===null?href("taller",topic):href("leccion",topic,origin,"traza")}">‹ ${pair?"Volver a la pareja "+(pair.n+1):origin===null?"Ejercicios del tema":"Volver a la traza"}</a>${intro(meta.short[topic]+" · "+kind(x.kind),x.title,x.prompt)}${origin===null?"":studySteps(origin,2)}${origin===null&&related.length?`<p class="quiet">Repasar ${related.slice(0,2).map(([v,i])=>`<a class="textlink" href="#leccion/${topic}/${i}">${E(v)}</a>`).join(" · ")}</p>`:""}<div class="exercisebox">${x.prelude?.trim()?`<details><summary>Consultar tipos y declaraciones disponibles</summary>${codebox(x.prelude)}</details>`:""}<label for="editor">Escribe tu solución</label><textarea class="editor" id="editor" spellcheck="false" autocapitalize="off" autocomplete="off">${E(cur)}</textarea><div class="toolbar"><button class="btn primary" id="run">${DATA.localPracticeOnly?"Preparar mi prueba":"Probar mi código"}</button><button class="btn" id="hint">Pedir pista</button></div><p class="notice">${DATA.localPracticeOnly?"Prepara un programa con tu intento y los casos de prueba para compilarlo en C++17.":"«Probar mi código» envía tu intento y las pruebas al compilador Wandbox."}</p><div id="feedback" aria-live="polite">${r?E(r):""}</div><div id="hints" aria-live="polite"></div>${notebook(k)}<details><summary>Comparar con una solución</summary><p>Escribe primero un intento en el editor.</p><button class="btn" id="reveal">Mostrar solución explicada</button><div id="solution"></div></details></div><details><summary>Casos de prueba (${x.cases.length})</summary>${x.cases.map((c,i)=>`<p><b>${i+1}. ${E(c.name)}</b></p>${codebox(c.body)}`).join("")}</details><details><summary>Compilar en mi equipo</summary><p>Descarga el programa con tu intento y las pruebas. Abre una terminal en su carpeta y compílalo con C++17.</p>${codebox("g++ -std=c++17 ejercicio.cpp -o ejercicio") }<p>En Windows ejecuta <code>.\\ejercicio.exe</code>. En Linux o macOS ejecuta <code>./ejercicio</code>.</p><div class="toolbar"><button class="btn" id="downloadcpp">Descargar ejercicio.cpp</button><button class="btn" id="copycpp">Copiar programa con pruebas</button><button class="btn" id="manual">${state.done.includes(k)?"✓ Marcado como superado":"He pasado las pruebas en mi equipo"}</button></div></details><div class="toolbar">${pair?btn("Volver a los dos problemas",href("parejas",pair.n),true):exerciseNext(origin)}${btn("Todos los ejercicios del tema",href("taller",topic))}</div></div>`}
+return `<div class="reader"><a class="backlink" href="${pair?href("parejas",pair.n):origin===null?href("taller",topic):href("leccion",topic,origin,"traza")}">‹ ${pair?"Volver a la pareja "+(pair.n+1):origin===null?"Ejercicios del tema":"Volver a la traza"}</a>${intro(meta.short[topic]+" · "+kind(x.kind),x.title,x.prompt)}${origin===null?"":studySteps(origin,2)}${origin===null&&related.length?`<p class="quiet">Repasar ${related.slice(0,2).map(([v,i])=>`<a class="textlink" href="#leccion/${topic}/${i}">${E(v)}</a>`).join(" · ")}</p>`:""}<div class="exercisebox">${x.prelude?.trim()?`<details><summary>Consultar tipos y declaraciones disponibles</summary>${codebox(x.prelude)}</details>`:""}<label for="editor">Escribe tu solución</label><textarea class="editor" id="editor" spellcheck="false" autocapitalize="off" autocomplete="off">${E(cur)}</textarea><div class="toolbar"><button class="btn primary" id="run">${DATA.localPracticeOnly?"Preparar mi prueba":"Probar mi código"}</button><button class="btn" id="hint">Pedir pista</button><button class="btn" id="downloadcpp">Descargar prueba .cpp</button></div><p class="notice">${DATA.localPracticeOnly?"Prepara un programa con tu intento y los casos de prueba para compilarlo en C++17.":"«Probar mi código» envía tu intento y las pruebas al compilador Wandbox."}</p><div id="feedback" aria-live="polite">${r?E(r):""}</div><div id="hints" aria-live="polite"></div>${notebook(k)}<details><summary>Comparar con una solución</summary><p>Escribe primero un intento en el editor.</p><button class="btn" id="reveal">Mostrar solución explicada</button><div id="solution"></div></details></div><details><summary>Casos de prueba (${x.cases.length})</summary>${x.cases.map((c,i)=>`<p><b>${i+1}. ${E(c.name)}</b></p>${codebox(c.body)}`).join("")}</details><details><summary>Compilar en mi equipo</summary><p>Pulsa «Descargar prueba .cpp». El archivo incluye tu intento, las declaraciones del ejercicio y los casos de prueba. Abre una terminal en la carpeta donde lo guardaste y compílalo con C++17.</p>${codebox("g++ -std=c++17 ejercicio.cpp -o ejercicio") }<p>En Windows ejecuta <code>.\\ejercicio.exe</code>. En Linux o macOS ejecuta <code>./ejercicio</code>.</p><p>La salida marca cada caso como <code>OK</code> o <code>FALLO</code>.</p><div class="toolbar"><button class="btn" id="copycpp">Copiar programa con pruebas</button><button class="btn" id="manual">${state.done.includes(k)?"✓ Marcado como superado":"He pasado las pruebas en mi equipo"}</button></div></details><div class="toolbar">${pair?btn("Volver a los dos problemas",href("parejas",pair.n),true):exerciseNext(origin)}${btn("Todos los ejercicios del tema",href("taller",topic))}</div></div>`}
 function program(x,solution){let headers="algorithm array cassert cctype cstddef cstdint cmath chrono deque exception functional iomanip iostream iterator limits list map memory numeric optional queue set sstream stack stdexcept string tuple unordered_map unordered_set utility vector".split(" ");return headers.map(v=>"#include <"+v+">").join("\n")+"\nusing namespace std;\n\n"+(x.prelude||"")+"\n\n"+solution+"\n\nint main() {\n    int fallos = 0;\n"+x.cases.map((c,i)=>`    try {\n        bool pasa = [&]() -> bool {\n${c.body.split("\n").map(v=>"            "+v).join("\n")}\n        }();\n        cout << "\\n[AED:${i}:" << (pasa ? "OK" : "FALLO") << "]\\n";\n        if (!pasa) ++fallos;\n    } catch (const std::exception& e) {\n        cout << "\\n[AED:${i}:FALLO] " << e.what() << '\\n'; ++fallos;\n    } catch (...) {\n        cout << "\\n[AED:${i}:FALLO] excepcion\\n"; ++fallos;\n    }\n`).join("")+"    return fallos ? 1 : 0;\n}\n"}
 function download(name,txt,type){let blob=new Blob([txt],{type}),a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 function attempted(x,v){return v.trim()!==x.starter.trim()&&v.trim().length>0}
-async function run(x,k){let ed=$("#editor"),out=$("#feedback"),b=$("#run"),submitted=ed.value;if(!attempted(x,submitted)){out.textContent="Escribe primero tu intento en el editor.";ed.focus();return}state.attempt[k]=true;save();let ctrl=new AbortController();currentAbort=ctrl;b.disabled=true;b.textContent="Compilando…";out.textContent="Esperando al compilador de C++17…";let timeout=setTimeout(()=>ctrl.abort(),45000);
-try{let res=await fetch("https://wandbox.org/api/compile.json",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({compiler:"gcc-head",code:program(x,submitted),"compiler-option-raw":"-std=c++17",save:false}),signal:ctrl.signal});if(!res.ok)throw Error(res.status);let d=await res.json();if(!b.isConnected)return;if(ed.value!==submitted){out.textContent="El código ha cambiado durante la prueba. Vuelve a probar tu versión actual.";return}let logs=d.program_output||d.program_message||"",hits=x.cases.map((c,i)=>logs.includes(`[AED:${i}:OK]`)),failAt=hits.indexOf(false),errorText=(d.compiler_error||d.compiler_message||d.program_error||d.signal||"").trim();let compFail=!logs.includes("[AED:")&&errorText;let ok=hits.every(Boolean)&&String(d.status)==="0";let message=ok?"Todos los casos han pasado.":compFail?"El programa no terminó las pruebas. Revisa el primer diagnóstico.":`Pasas ${hits.filter(Boolean).length} de ${hits.length} casos. Revisa «${x.cases[Math.max(0,failAt)].name}».`;state.results[k]=message;if(ok)setDone(k,true);else save();out.innerHTML=`<p class="${ok?"ok":"danger"}">${E(message)}</p>${compFail?`<pre>${E(errorText.slice(0,1700))}</pre>`:`<ul class="checklist">${x.cases.map((c,i)=>`<li>${hits[i]?"✓":"·"} ${E(c.name)}</li>`).join("")}</ul>`}`;
-}catch{if(b.isConnected)out.innerHTML='<p class="danger">No se ha podido contactar con Wandbox. Tu intento sigue en el editor. En «Compilar en mi equipo» puedes descargar el mismo programa con todas sus pruebas.</p>'}finally{clearTimeout(timeout);if(currentAbort===ctrl)currentAbort=null;if(b.isConnected){b.disabled=false;b.textContent="Probar mi código"}}}
+function compilerUnavailable(error, response) {
+  if (error.name === "AbortError") return "El compilador tardó demasiado en responder.";
+  if (response?.status === 429) return "El compilador tiene demasiadas solicitudes. Puedes reintentar en unos minutos.";
+  if (response?.status >= 500) return "Wandbox tiene un fallo temporal al procesar la prueba.";
+  if (response && !response.ok) return "Wandbox rechazó la solicitud de compilación.";
+  if (response?.ok) return "Wandbox devolvió una respuesta que el aula no pudo leer.";
+  return "El navegador no pudo conectar con Wandbox.";
+}
+
+async function run(x, key) {
+  const editor = $("#editor"), output = $("#feedback"), button = $("#run");
+  const submitted = editor.value;
+  if (!attempted(x, submitted)) {
+    output.textContent = "Escribe primero tu intento en el editor.";
+    editor.focus();
+    return;
+  }
+  state.attempt[key] = true;
+  save();
+  const controller = new AbortController();
+  currentAbort = controller;
+  button.disabled = true;
+  button.textContent = "Compilando…";
+  output.textContent = "Esperando al compilador de C++17…";
+  const timeout = setTimeout(() => controller.abort(), 45000);
+  let response;
+  try {
+    const url = "https://wandbox.org/api/compile.json";
+    const body = JSON.stringify({
+      compiler: "gcc-head",
+      code: program(x, submitted),
+      "compiler-option-raw": "-std=c++17",
+      save: false
+    });
+    // Wandbox parses JSON from the request body. A string body also avoids a CORS preflight.
+    const options = {
+      method: "POST",
+      credentials: "omit",
+      body,
+      signal: controller.signal
+    };
+    response = await fetch(url, options);
+    if (response.status === 415) {
+      response = await fetch(url, { ...options, headers: { "Content-Type": "application/json" } });
+    }
+    if (!response.ok) throw new Error(String(response.status));
+    const result = await response.json();
+    if (!result || (result.status == null && !result.signal && !result.compiler_error && !result.compiler_message)) {
+      throw new Error("Respuesta de compilación incompleta");
+    }
+    if (!button.isConnected) return;
+    if (editor.value !== submitted) {
+      output.textContent = "El código ha cambiado durante la prueba. Vuelve a probar tu versión actual.";
+      return;
+    }
+    const logs = result.program_output || result.program_message || "";
+    const hits = x.cases.map((_, i) => logs.includes(`[AED:${i}:OK]`));
+    const passed = hits.filter(Boolean).length;
+    const complete = passed === x.cases.length && String(result.status) === "0";
+    const diagnostic = (result.compiler_error || result.program_error || result.signal || (!logs ? result.compiler_message : "") || "").trim();
+    const message = complete ? "Todos los casos han pasado."
+      : !logs.includes("[AED:") && diagnostic ? "La prueba se detuvo. Revisa el primer diagnóstico de C++."
+      : passed === x.cases.length ? "Los casos pasaron, pero el programa terminó con un error."
+      : `Pasas ${passed} de ${x.cases.length} casos. Revisa «${x.cases[hits.indexOf(false)].name}».`;
+    state.results[key] = message;
+    if (complete) setDone(key, true);
+    else save();
+    const cases = hits.map((pass, i) => `<li>${pass ? "✓" : "·"} ${E(x.cases[i].name)}</li>`).join("");
+    output.innerHTML = `<p class="${complete ? "ok" : "danger"}">${E(message)}</p>`
+      + (!complete && diagnostic ? `<pre>${E(diagnostic.slice(0, 1700))}</pre>` : "")
+      + (logs.includes("[AED:") ? `<ul class="checklist">${cases}</ul>` : "");
+  } catch (error) {
+    if (button.isConnected) {
+      const message = compilerUnavailable(error, response);
+      output.innerHTML = `<p class="danger">${E(message)}</p><p>Puedes pulsar «Descargar prueba .cpp» y ejecutar las mismas pruebas en tu equipo. Encontrarás los comandos en «Compilar en mi equipo».</p>`;
+    }
+  } finally {
+    clearTimeout(timeout);
+    if (currentAbort === controller) currentAbort = null;
+    if (button.isConnected) {
+      button.disabled = false;
+      button.textContent = "Probar mi código";
+    }
+  }
+}
 function bindExercise(){let x=courses[topic].exercises[idx],k="e"+topic+"-"+idx,ed=$("#editor"),hn=0;
 $("#reasonNote").oninput=e=>{state.notes[k]=e.target.value;save()};
 ed.oninput=()=>{state.drafts[k]=ed.value;delete state.results[k];$("#feedback").textContent="";save()};ed.onkeydown=ev=>{if(ev.key==="Tab"&&!ev.shiftKey){ev.preventDefault();ed.setRangeText("    ",ed.selectionStart,ed.selectionEnd,"end");ed.dispatchEvent(new Event("input"))}};$("#run").onclick=()=>{if(!DATA.localPracticeOnly){run(x,k);return}if(!attempted(x,ed.value)){$("#feedback").textContent="Escribe primero tu intento.";ed.focus();return}state.attempt[k]=true;save();$("#feedback").innerHTML="<p>Tu programa está preparado. Puedes copiarlo o descargarlo en «Compilar en mi equipo».</p>"+codebox(program(x,ed.value))};$("#hint").onclick=()=>{if(hn<x.hints.length){let d=document.createElement("p");d.className="info";d.textContent="Pista "+(hn+1)+". "+x.hints[hn++];$("#hints").append(d)}$("#hint").disabled=hn>=x.hints.length};$("#reveal").onclick=()=>{if(!attempted(x,ed.value)&&!state.attempt[k]){$("#feedback").textContent="Prueba a escribir una primera versión. Después podrás comparar tu razonamiento con la solución.";ed.focus();return}state.attempt[k]=true;save();$("#solution").innerHTML=`<h3>Una solución posible</h3>${codebox(x.solution)}<p>${E(x.explain)}</p>`};$("#downloadcpp").onclick=()=>download("ejercicio.cpp",program(x,ed.value),"text/plain;charset=utf-8");$("#copycpp").onclick=()=>copy(program(x,ed.value));$("#manual").onclick=()=>{if(!attempted(x,ed.value)){toast("Escribe tu intento antes de registrar la práctica.");return}let d=!state.done.includes(k);setDone(k,d);$("#manual").textContent=d?"✓ Marcado como superado":"He pasado las pruebas en mi equipo";toast(d?"Práctica registrada como comprobada por ti.":"Se ha retirado la marca.")}}
