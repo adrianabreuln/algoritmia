@@ -4,6 +4,120 @@
 
 /* Study paths and exercise navigation */
 .homestart{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}.studyhero{padding:clamp(20px,3vw,34px);border-radius:13px;background:#153f32;color:#f6faf3;display:flex;align-items:flex-start;justify-content:center;flex-direction:column}.studyhero .eyebrow{color:#d2eaa5}.studyhero .eyebrow:before{background:#a1bb70}.studyhero h2,.paircard h2{font:500 clamp(1.7rem,2.6vw,2.6rem)/1.14 var(--serif);letter-spacing:-.04em;margin:10px 0 5px}.studyhero p{color:#d2e5d7}.studyhero .btn{margin-top:16px;background:var(--lime);border-color:var(--lime);color:#163d28}.shortcuts{border:1px solid var(--line);border-radius:12px;padding:4px 13px;background:white;display:grid;align-content:center}.shortcuts .srow{padding-block:12px}.shortcuts .num{background:#e2edde}.backlink{display:inline-block;font-size:.88rem;color:#386044;margin:0 0 11px}.backlink:hover,.lessonfoot a:hover{text-decoration:underline}.studysteps{display:flex;gap:5px;padding:5px;background:#eaf1e7;border-radius:8px;max-width:490px;margin:12px 0 18px}.studysteps a{flex:1;text-align:center;border-radius:5px;color:#425c49;padding:7px 4px;font-size:.93rem;font-weight:600}.studysteps a span{font:.77rem var(--mono);margin-right:4px}.studysteps a[aria-current=step]{background:#20523c;color:white}.studysteps a:hover{box-shadow:inset 0 0 0 1px #8ca793}.choices{display:grid;gap:3px}.lessonfoot{display:flex;gap:14px;align-items:center;margin-top:18px;font-size:.84rem}.article h3{margin:12px 0 3px}.reasoning label,.reasoning textarea{display:block;width:100%}.reasoning textarea,.bankfilters input,.bankfilters select{border:1px solid #bdcfc0;border-radius:6px;padding:8px;color:var(--ink);background:white}.bankfilters{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px}.bankfilters label{font-size:.85rem;font-weight:650}.bankfilters input,.bankfilters select{display:block;width:100%;margin-top:4px;min-width:0}.pairgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.paircard{display:flex;flex-direction:column;align-items:start;gap:5px;padding:20px;border:1px solid var(--line);background:#fff;border-radius:10px}.paircard h2{font-size:1.65rem}.paircard p:not(.sectiontag){color:var(--muted);font-size:.89rem}.paircard .btn{margin-top:auto;align-self:start}.paircard .btn:before{content:none}.paircard p:last-of-type{margin-bottom:10px}.lab{margin-top:24px}.lab p{margin:10px 0}.lab .heroplot{max-width:540px;border-radius:8px}.reasoning .noteinput{min-height:84px;resize:vertical}.paircard h2,.studyhero h2{overflow-wrap:anywhere}.mobile .menutext{font-size:.84rem;margin-left:4px}.intro:has(.lead:empty){margin-bottom:14px}.lead:empty{display:none}@media(max-width:720px){.homestart,.pairgrid{grid-template-columns:1fr}.shortcuts .srow{padding:9px 5px}.bankfilters{grid-template-columns:1fr 1fr}.bankfilters label:first-child{grid-column:1/-1}.studysteps a{padding:8px 3px}.paircard{padding:15px}.lab .heroplot{margin-top:7px}}@media(max-width:420px){.top .crumb>span,.top .crumb>b,.searchop kbd{display:none}.top .crumb strong{max-width:92px}}
+/* Lesson reading layout */
+.lesson-reader { max-width: 860px; }
+.lesson-reader .intro { margin-bottom: 20px; }
+.lesson-reader h1 { font-size: clamp(2.2rem, 3.6vw, 3.8rem); max-width: 19ch; overflow-wrap: anywhere; }
+.studysteps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: none;
+  gap: 5px;
+  padding: 5px;
+  margin: 14px 0 24px;
+  border: 1px solid #dce5db;
+  border-radius: 12px;
+}
+.studysteps a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1px 9px;
+  text-align: left;
+  padding: 9px 10px;
+  min-width: 0;
+  border-radius: 8px;
+}
+.studysteps a span {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  margin: auto 0;
+  border-radius: 50%;
+  background: #d7e5d6;
+  color: #29523b;
+}
+.studysteps a b { font-size: .99rem; font-weight: 700; }
+.studysteps a small { font-size: .77rem; font-weight: 500; line-height: 1.24; }
+.studysteps a[aria-current=step] span { background: #e4f4cf; color: #153f32; }
+.lesson-section {
+  min-width: 0;
+  margin: 0 0 15px;
+  padding: clamp(15px, 2.6vw, 27px);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.lesson-basics { background: #eff5ea; border-color: #dbe8d7; }
+.lesson-section h2, .lesson-action h2 {
+  font: 500 clamp(1.6rem, 2.2vw, 2.03rem)/1.16 var(--serif);
+  letter-spacing: -.025em;
+}
+.lesson-section h3 { margin-top: 15px; font-size: .98rem; }
+.lesson-section p, .lesson-walk li, .lesson-notes p {
+  max-width: 72ch;
+  margin-top: 8px;
+  line-height: 1.68;
+  overflow-wrap: anywhere;
+}
+.lesson-section :is(p, li, .result) code, .lesson-notes p code {
+  background: #e9eee5;
+  color: #1b4d37;
+  padding: .08em .23em;
+  border-radius: 4px;
+  font-size: .88em;
+  overflow-wrap: anywhere;
+}
+.lesson-section .lesson-code { margin: 15px 0; padding: 13px 15px 13px 0; }
+.lesson-code-number {
+  display: inline-block;
+  width: 3.2em;
+  padding-right: .9em;
+  margin-right: .85em;
+  border-right: 1px solid #547062;
+  color: #b6cabc;
+  text-align: right;
+  user-select: none;
+}
+.lesson-walk { margin: 7px 0 0; padding-left: 1.5em; }
+.lesson-walk li { padding-left: .2em; }
+.lesson-walk li::marker { color: #386949; font-weight: 700; }
+.lesson-warning { background: #fdf7ea; border-color: #e8dfc7; }
+.lesson-warning :is(p, .result) code { background: #f1e7d4; color: #58421c; }
+.lesson-notes { padding: 11px 15px; }
+.lesson-notes summary { color: #2d5941; }
+.lesson-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 21px;
+  padding: 16px 19px;
+  background: #e8f1e2;
+  border: 1px solid #d7e3d2;
+  border-radius: 11px;
+}
+.lesson-action p { margin-top: 4px; color: var(--muted); }
+.lesson-action .btn { flex-shrink: 0; }
+.lesson-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 18px; }
+.lesson-pager .srow {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: white;
+}
+.lesson-pager .srow:hover { background: #e8f1e2; }
+@media (max-width: 540px) {
+  .studysteps { margin-bottom: 15px; }
+  .studysteps a { grid-template-columns: 1fr; justify-items: center; padding: 7px 3px; text-align: center; }
+  .studysteps a span { grid-row: auto; width: 19px; height: 19px; font-size: .69rem; }
+  .studysteps a b { font-size: .86rem; }
+  .studysteps a small { display: none; }
+  .lesson-action { flex-direction: column; align-items: stretch; }
+  .lesson-pager { grid-template-columns: 1fr; }
+  .lesson-code-number { width: 2.4em; padding-right: .5em; margin-right: .5em; }
+}
 
 </style></head><body><a href="#main" class="skip" onclick="event.preventDefault();document.querySelector('main').focus()">Saltar al contenido</a><div class="frame"><aside id="side"><a class="brand" href="#inicio"><span class="mark">{<i>·</i>}</span><span>Aula<span class="brandlight"> / </span>AED I<small>Cuaderno de algoritmia</small></span></a><nav id="sideNav" aria-label="Navegación"></nav><div class="sidefoot"><span class="cpp">C++</span><div>Material de clase<small>Repositorio de la asignatura</small></div><a href="https://github.com/2026-AED1/AED1-Teoria" target="_blank" rel="noopener" aria-label="Abrir el repositorio de la asignatura">↗</a></div></aside><div class="work"><header class="top"><button class="mobile" id="toggleMenu" aria-label="Mostrar temario" aria-expanded="false">☰<span class="menutext">Temario</span></button><div class="crumb"><span>AED I</span><b>/</b><strong id="crumb">Inicio</strong></div><button id="openSearch" class="searchop"><span aria-hidden="true">⌕</span> Buscar en el aula <kbd>/</kbd></button></header><main id="main" tabindex="-1"></main></div></div><dialog id="searchBox"><form method="dialog" class="dialogtop"><strong>Buscar en el aula</strong><button aria-label="Cerrar buscador">×</button></form><input id="query" type="search" placeholder="Prueba con «búsqueda», «AVL» o «rehash»" aria-label="Buscar"><div id="results"></div></dialog><div class="toast" id="toast" role="status"></div><script>
 const DATA = {topics:[],meta:{"titles":["Fundamentos de C++","Listas e iteradores","Pilas, colas y deque","Árboles y montículos","Diccionarios y hash","Grafos y recorridos"],"short":["Fundamentos de C++","Listas e iteradores","Pilas y colas","Árboles","Diccionarios","Grafos"],"desc":["De las primeras búsquedas a los punteros, las clases y la gestión de memoria.","Implementa listas enlazadas, arrays dinámicos e iteradores y compara sus costes.","Trabaja con LIFO, FIFO, buffers circulares y operaciones en ambos extremos.","Recorre árboles, conserva el orden de un ABB y repara el equilibrio de un AVL.","Asocia claves y valores, resuelve colisiones y encuentra prefijos en un trie.","Representa conexiones y reconstruye caminos con DFS y BFS."],"codes":["CPP","LST","FIFO","BST","HASH","BFS"],"exam":["En las búsquedas, distingue la posición devuelta del número de comparaciones. Para la binaria, explica por qué el array debe estar ordenado.","La prueba de listas incluye cambios de enlaces, inserción y borrado en un array, tamaño y coste. Dibuja también el estado vacío y el de un solo nodo.","En la prueba conjunta con árboles aparecen operaciones de pila y cola. Lleva la cuenta de qué elemento queda en cada extremo.","La carpeta contiene la prueba conjunta de pilas, colas y árboles. Puedes consultarla después de resolver los retos del bloque.","Compara cuándo se actualiza una clave, cuándo hay colisión y por qué una lápida conserva una cadena de búsqueda.","Distingue qué vértices se visitan, en qué orden y qué información hace falta para reconstruir un camino."],"analysis":["Primero se distingue un valor de su dirección. Después se usan referencias, clases y gestión de memoria para explicar quién puede modificar o liberar cada dato. Las búsquedas permiten comparar dos algoritmos por los elementos que examinan.","Una misma interfaz de lista admite varias representaciones. La pregunta que cambia el coste es si ya dispones de la posición o aún tienes que encontrarla. Sigue los enlaces y separa el coste de buscar del de insertar o borrar.","Las restricciones LIFO y FIFO determinan qué operaciones están permitidas. Un cambio de representación debe mantener la misma secuencia observable. Los ejercicios conectan ese contrato con los extremos, el contador y los índices físicos.","El árbol general sirve para representar jerarquías. El binario permite definir recorridos y el ABB añade orden entre claves. El montículo da prioridad al extremo, el AVL controla la altura y el árbol B distribuye varias claves por nodo.","El punto de partida es la asociación clave–valor. La tabla hash transforma la clave en una posición y precisa una estrategia para colisiones. El trie aprovecha los caracteres compartidos cuando la consulta pide un prefijo.","La representación condiciona el coste de consultar una arista y de enumerar vecinos. DFS y BFS recorren las mismas conexiones con órdenes distintos. Padres, distancias, tiempos y colores permiten resolver preguntas diferentes sobre el grafo."]},maps:[[],[0,1,3,12,2,2,5,6,7,8,9,9,8,9,15,12,13,15,14,10,14,5],[0,0,1,2,12,3,4,4,5,6,8,9,10,11,14],[],[0,0,1,3,2,3,4,5,6,7,8,10,17,12,16,14,15,9],[0,1,1,2,3,4,4,5,6,7,8,7,9,10,11,12,13,15]]};
@@ -5296,6 +5410,583 @@ DATA.quick=[[["Conserva la mitad derecha","Completa el operador de comparación 
 DATA.maps=[[],[0,1,3,12,2,2,5,6,7,8,9,9,8,9,15,12,13,15,14,10,14,5],[0,0,1,2,12,3,4,4,5,6,8,9,10,11,14],[0,0,1,2,3,4,5,6,7,8,9,10,11,12,14,13,15,16,17,20],[0,0,1,3,2,3,4,5,6,7,8,10,17,12,16,14,15,9],[0,1,1,2,3,4,4,5,6,7,8,7,9,10,11,12,13,15]];
 
 </script><script>
+// Una explicación, un recorrido de ejemplo y un error típico por lección, en el orden del temario.
+DATA.explanations = [
+  [
+    [
+      "Un programa puede hacer tres cosas muy sencillas: recibir un dato, trabajar con él y devolver un resultado. `main` señala dónde empieza a ejecutarse. `#include <iostream>` permite usar `std::cin` para leer y `std::cout` para escribir.",
+      "Imagina que escribes 3 y pulsas Intro. `int fichas = 0` había creado una variable para guardar un entero. `std::cin >> fichas` sustituye ese 0 por 3. La siguiente línea calcula 3 + 2, escribe 5 y pasa a otra línea con `'\\n'`.",
+      "`return 0` termina `main` e indica que ha ido bien. Para mostrar un número en pantalla usa `std::cout`. Fíjate también en la flecha: `>>` apunta hacia la variable que recibe el dato."
+    ],
+    [
+      "Al declarar una variable eliges qué clase de dato puede guardar. `int` sirve para contar, `double` para valores con parte decimal, `bool` para una respuesta de sí o no y `char` para un carácter. Con `enum` puedes nombrar varias alternativas relacionadas.",
+      "Lee `Luz luz = AMBAR` como “creo una variable de tipo Luz que ahora está en ámbar”. La comparación con `VERDE` produce un `bool`. `sizeof(inicial)` pregunta por el espacio que ocupa el `char`, medido en bytes.",
+      "Escribe `'S'` para un carácter. `==` compara dos valores y `=` asigna un valor a la variable de la izquierda. Los tamaños de tipos como `long` dependen del sistema."
+    ],
+    [
+      "Dibuja dos cajas, `cupo` y `reserva`, y una flecha llamada `p`. `&cupo` obtiene la dirección de la primera caja. `int* p` declara una variable que puede guardar esa dirección. `*p`, dentro de una instrucción, abre la caja a la que apunta la flecha.",
+      "Primero dibuja `p → cupo` y cambia el contenido de `cupo` al ejecutar `*p = 6`. Cuando encuentres `p = &reserva`, redibuja solo la flecha. La última resta actúa sobre la caja que ahora tiene delante.",
+      "En `p = &reserva` cambia el destino del puntero. En `*p = 6` cambia el entero apuntado. Antes de seguir la flecha, comprueba que apunta a un objeto válido."
+    ],
+    [
+      "Un array coloca varios objetos del mismo tipo en fila. Aquí cada objeto es una `Casilla` con dos campos: `fila` y `columna`. La primera está en el índice 0 y la segunda en el 1.",
+      "Escribe los pares `(1, 4)` y `(3, 5)` en dos casillas contiguas. `pasos + 1` lleva a la segunda casilla completa. Con `p->fila` entras en su campo `fila`. `pasos[1].fila` accede a ese mismo campo por índice.",
+      "Si tienes la `Casilla` usa `.`. Si tienes su dirección en un `Casilla*`, usa `->`. Sumar 1 a ese puntero avanza una casilla entera, con sus dos campos."
+    ],
+    [
+      "`new int[3]` reserva un bloque para tres enteros y devuelve la dirección del primero. El bloque sigue vivo hasta que alguien lo libera. En el ejemplo hay dos punteros que llegan al mismo bloque, uno al comienzo y otro a la posición siguiente.",
+      "Dibuja `[4, 6, 8]`. `valores` llega al 4 y `segundo` llega al 6. Al ejecutar `delete[] valores`, tacha el bloque entero. Ambas flechas han quedado sin destino válido. Ponerlas a `nullptr` permite detectar su ausencia después.",
+      "Empareja `new[]` con `delete[]`. Cambiar un puntero a `nullptr` no libera el bloque por sí solo ni modifica copias de ese puntero."
+    ],
+    [
+      "Una matriz tiene filas y columnas. Puedes guardarlas en un bloque seguido o guardar un puntero para cada fila. En el primer caso, aplana las filas una detrás de otra y calcula la posición a partir del tamaño de cada fila.",
+      "Con tres columnas, la fila 0 consume las posiciones 0, 1 y 2. La fila 1 empieza en la posición 3. Para llegar a su columna 2 saltarías primero 3 posiciones y luego 2 más. El código aplica esa misma cuenta a sus dos coordenadas.",
+      "Multiplica la fila por el número de columnas. Con filas reservadas por separado se usa el puntero de la fila elegida y el índice de la columna."
+    ],
+    [
+      "RAII significa que un objeto se encarga de un recurso durante toda su vida y lo libera al destruirse. Un `unique_ptr` tiene la propiedad exclusiva de su objeto. Varios `shared_ptr` pueden poseer el mismo objeto.",
+      "Tras `std::move(primero)`, el dueño del 11 es `otro`. Dentro de las llaves, `a` y `b` apuntan al mismo entero. Cuando `*b` cambia, leer `*a` muestra el cambio. Al salir del bloque se destruyen ambos dueños compartidos.",
+      "Copiar el `shared_ptr` crea otro dueño del mismo entero. Para acceder a un objeto mediante un puntero inteligente, asegúrate de que contiene un destino."
+    ],
+    [
+      "Separa el valor que una expresión entrega del efecto que deja en la variable. `n++` entrega el valor anterior y aumenta `n`. `++n` aumenta `n` primero y entrega el valor nuevo. Una conversión a `double` antes de dividir permite conservar la parte decimal.",
+      "Empieza con `n = 5` y escribe tres columnas, `n`, `antes` y `despues`. Actualízalas después de cada incremento. Luego mira `p && *p > 0`: si `p` es nulo, el primer lado es falso y C++ deja sin evaluar el segundo.",
+      "Comprueba `p` antes de usar `*p`. Si haces una división entera primero, convertir su resultado después no recupera los decimales perdidos."
+    ],
+    [
+      "El `for` lee un valor del array en cada vuelta. Dentro de la vuelta, un `if` decide qué instrucciones se ejecutan. `continue` salta lo que queda de esa vuelta. `break` sale de todo el bucle.",
+      "En `[2, 0, 3, -1, 9]`, el 2 llega a la suma. El 0 activa `continue` y el recorrido sigue con el 3. Cuando aparece `-1`, el `break` termina el recorrido. Dibuja una raya donde se detiene para ver qué datos quedan por leer.",
+      "Coloca las comprobaciones antes de `suma += x` si quieres descartar un valor antes de sumarlo. El orden de esas instrucciones decide qué llega al acumulador."
+    ],
+    [
+      "Si un parámetro se declara `int x`, la función recibe una copia. Con `int& x`, `x` se convierte en otro nombre para el entero que ya existía fuera de la función. Una sobrecarga permite usar el mismo nombre con firmas distintas.",
+      "Al llamar `ajustar(fichas)`, `fichas` es `int` y se usa la versión que suma 2. `ajustar(peso)` elige la versión con `double&`: aunque se inicializó con `3`, la variable `peso` se declaró `double`.",
+      "Para saber qué sobrecarga se ejecuta, lee la declaración del argumento. El número escrito al inicializarlo puede parecer entero aunque la variable sea `double`."
+    ],
+    [
+      "Una clase define qué datos guarda un objeto y qué operaciones ofrece. En `Nivel`, `valor_` es un dato interno y `subir()` y `valor()` son operaciones públicas. Cada objeto `Nivel` tiene su propio `valor_`.",
+      "`Nivel nivel(2)` llama al constructor con `inicial = 2`. La parte `: valor_(inicial)` inicializa el campo antes de entrar al cuerpo `{}`. Después puedes llamar a `nivel.subir()` y leer el dato con `nivel.valor()`.",
+      "Dentro de `class`, los miembros son privados por defecto. Un método `const` como `valor()` indica que esa consulta no cambia el estado del objeto."
+    ],
+    [
+      "Puedes anunciar un método dentro de la clase y escribir sus instrucciones fuera. La expresión `Marcador::sumar` avisa al compilador de que ese `sumar` pertenece a `Marcador`. Una llamada concreta decide sobre qué objeto trabaja.",
+      "Si `m` acaba de crearse, empieza con `total_ = 0`. `m.sumar()` usa el parámetro por defecto, 1. `m.sumar(4)` recibe 4 explícitamente. Ambas llamadas cambian el campo de `m`.",
+      "El valor por defecto se deja en la declaración de este ejemplo. Si omites `Marcador::` en la definición, estarías escribiendo una función libre, que no puede usar el campo `total_` de `m` de esa manera."
+    ],
+    [
+      "Copia profunda significa que dos objetos guardan el mismo contenido inicial en bloques de memoria distintos. Si la clase reserva y libera memoria por su cuenta, hay que decidir qué hacen el destructor, la construcción por copia y la asignación.",
+      "Con `Caja b(a)`, `b` aún no tenía su propio entero: el constructor lo reserva y copia el de `a`. Con `b = a`, `b` ya existe y ya dispone de un entero. `*dato_ = *c.dato_` sustituye su contenido aprovechando ese espacio.",
+      "Copiar solo la dirección haría que ambas cajas compartieran un bloque que cada destructor intentaría liberar. En esta clase debe copiarse el valor apuntado."
+    ],
+    [
+      "Puedes definir cómo mostrar un objeto con `<<`. La función recibe el flujo que escribe, por ejemplo `std::cout`, y el objeto que debe mostrar. `friend` le permite leer el campo privado `numero_` de `Dorsal`.",
+      "En `std::cout << Dorsal(7) << '!'`, la primera parte escribe 7 y devuelve el mismo flujo. La segunda parte usa ese flujo para añadir `!`. El parámetro `const Dorsal&` permite leer el objeto sin copiarlo ni modificarlo.",
+      "Devuelve el flujo `s` por referencia para poder encadenar la salida. Escribe en el flujo recibido para que la función sirva también con otros destinos."
+    ],
+    [
+      "`std::vector` guarda una secuencia y permite añadir elementos. `std::string` guarda texto. `std::sort` trabaja sobre un intervalo que comienza en `begin()` y acaba justo antes de `end()`.",
+      "Apunta el vector al principio, después de `push_back` y después de `sort`. La posición 1 será el segundo elemento de la secuencia ya ordenada. En esa cadena, `.find(\"ag\")` busca dos letras consecutivas y devuelve su posición o `npos`.",
+      "Usa la posición después de ordenar. Si conviertes el resultado de `find` directamente a `bool`, una coincidencia en la posición 0 puede parecer falsa. Compara con `std::string::npos`."
+    ],
+    [
+      "La cabecera `.h` anuncia qué funciones hay y qué parámetros necesitan. La implementación `.cpp` contiene sus instrucciones. El enlazador une la llamada con esa implementación una vez compilados los archivos.",
+      "Si `main.cpp` incluye `Turno.h`, entiende que puede llamar a `siguiente(3)`. Al compilar el proyecto se incorpora también `Turno.cpp`, donde se calcula el 4. Las líneas `#ifndef`, `#define` y `#endif` protegen la cabecera frente a inclusiones repetidas.",
+      "Si el compilador reconoce la llamada pero el enlazador no halla la definición, comprueba que `Turno.cpp` forma parte de la compilación y que la firma coincide."
+    ],
+    [
+      "Antes de escribir una función, prepara una tabla con las entradas, el resultado esperado y los cambios que permite. En `gastar`, algunas llamadas deben devolver `false` y conservar el mismo saldo. Las válidas devuelven `true` y lo reducen.",
+      "Prueba tres llamadas independientes con saldo 10: gastar 4, gastar 10 y gastar 11. Para cada prueba pregunta cuánto queda y qué devuelve la función. Si falla alguna, sigue la condición y el valor de `saldo` instrucción por instrucción.",
+      "Reinicia el saldo de partida entre pruebas independientes. Incluye la cantidad exacta, cero y un valor negativo para comprobar los límites del `if`."
+    ],
+    [
+      "Buscar linealmente es mirar las posiciones una detrás de otra hasta encontrar la clave. Aquí `i` es el índice, `a[i]` el contenido y `n` el número de elementos. Puedes recorrer un array desordenado con este método.",
+      "Para buscar 8 en `[6, 8, 8]`, compara primero `a[0]` y luego `a[1]`. Al encontrar el primer 8 se ejecuta `return i` y termina la función. Si el bucle termina sin coincidencia, se ejecuta `return -1`.",
+      "El resultado es un índice. La última posición válida es `n - 1`, por eso la condición es `i < n`. En el peor caso se revisan los `n` elementos."
+    ],
+    [
+      "Si el array está ordenado, una sola comparación en el centro permite descartar media zona. `izq` y `der` son los extremos incluidos de las posiciones que aún pueden contener el objetivo.",
+      "Busca 9 en `[2, 4, 7, 9, 12]`. Empiezas con `izq = 0` y `der = 4`. El centro contiene 7, así que las posiciones hasta el centro, incluido, quedan descartadas. En la nueva zona calculas otro centro y vuelves a comparar.",
+      "Usa `m + 1` o `m - 1` para sacar el centro ya comprobado. Con `izq == der` aún queda una casilla. Cada vuelta reduce la zona y por eso el coste es `O(log n)`."
+    ]
+  ],
+  [
+    [
+      "Un TAD, o tipo abstracto de datos, describe las operaciones que puedes pedir y sus reglas. Una lista representa una secuencia: puedes preguntar cuántos elementos tiene y obtener el que ocupa cierta posición. Esas reglas sirven aunque cambie la forma de guardar los datos.",
+      "Supón que la lista contiene `[12, 4]`. `tamanio()` devuelve 2 y `obtener(0)` devuelve el primero. Si está vacía, la comprobación activa `throw` y la función termina notificando el error antes de leer la posición.",
+      "La posición empieza en 0. Comprueba el tamaño antes de pedir el primer elemento. `const ListaDeEnteros&` permite consultar la lista original sin copiarla."
+    ],
+    [
+      "En una lista simplemente enlazada, cada nodo contiene un valor y la dirección del siguiente. `primero` permite entrar en la cadena. Un puntero auxiliar `p` actúa como un dedo que se mueve por el dibujo.",
+      "Dibuja `4 → 9 → 2 → nullptr`. Al empezar, `p` está sobre el 4. En cada vuelta incrementa el contador y después sigue el enlace `siguiente`. Cuando llega a `nullptr`, la condición del `for` falla y devuelve la cuenta.",
+      "Usa una copia del puntero para recorrer y conservar el punto de entrada. La condición `p` se comprueba antes de que el bucle lea `p->siguiente`."
+    ],
+    [
+      "La cabeza es el puntero al primer nodo. Insertar al principio consiste en enlazar el nodo nuevo con la cabeza antigua y convertirlo en la cabeza. Borrar al principio hace la operación inversa: el segundo nodo pasa a ser el primero.",
+      "Con `4 → 9 → nullptr`, guarda la dirección del 4 en `eliminado`. Ejecuta `primero = primero->siguiente` para que la lista empiece en 9. Ya puedes ejecutar `delete eliminado`. Si empezabas con un único nodo, `primero` termina a `nullptr`.",
+      "Guarda la dirección que vas a liberar y actualiza la cabeza antes del `delete`. El parámetro `Nodo*&` deja que la función cambie el puntero del llamador."
+    ],
+    [
+      "Copiar una lista implica construir nuevos nodos con los mismos valores en el mismo orden. Las dos listas deben poder cambiarse o destruirse por separado. El puntero de recorrido es el que examina los nodos de origen.",
+      "Si el original es `5 → 2 → 8`, empieza con una copia vacía. Añade 5 al final, luego 2 y luego 8. Dibuja la cadena nueva en otra fila. Eliminar el 2 de una fila deja la otra intacta.",
+      "Añadir siempre al principio invierte el orden. Añadir al final con un puntero al último permite copiar cada nodo en tiempo constante y completar la copia en `O(n)`."
+    ],
+    [
+      "Un salto mueve el puntero de un nodo al siguiente. En una lista con `n` nodos, ir desde el primero hasta el último requiere `n - 1` saltos. El contador del ejemplo mide enlaces seguidos, por eso empieza en cero aun cuando ya está sobre un nodo.",
+      "Con una lista de cuatro nodos el contador sube tres veces. Si al construirla localizas el final desde la cabeza antes de cada inserción, cada lista parcial es un poco más larga. Las cuentas forman una suma como `0 + 1 + 2 + 3 + …`.",
+      "Distingue una búsqueda del final, que por sí sola es lineal, de repetirla durante toda la construcción, que da `O(n²)`. Guardar `ultimo` evita repetir ese recorrido al añadir."
+    ],
+    [
+      "`primero` localiza la entrada de la cadena, `ultimo` localiza su extremo final y `n` cuenta los nodos. Una regla que debe cumplirse después de cada operación se llama invariante. En vacío, ambos punteros son nulos y `n` vale 0.",
+      "Si añades 7 a una lista vacía, `primero` y `ultimo` quedan apuntando al mismo nodo. Al añadir 3 después, el 7 enlaza con el 3. La cabeza sigue siendo 7 y `ultimo` pasa a 3. En ambos casos aumenta `n`.",
+      "Al insertar el primer nodo, revisa los dos extremos. Tras borrar el único nodo deben quedar ambos a `nullptr`. Actualiza el contador en cada inserción y borrado efectivos."
+    ],
+    [
+      "El centinela es un nodo que marca el límite y siempre existe. Es doble porque cada nodo enlaza al anterior y al siguiente, y circular porque los extremos se conectan con el centinela. Al inicializar una lista vacía, los dos enlaces del centinela apuntan a él mismo y el tamaño vale cero.",
+      "Dibuja `S ↔ 4 ↔ 9 ↔ S`. Desde `S->siguiente` se recorre hacia delante. El ejemplo empieza en `S->anterior`, visita primero el 9, retrocede al 4 y para al volver a S. En vacío ese primer puntero ya es S.",
+      "El dato del centinela carece de significado. Comprueba `p != centinela` para recorrer la lista circular. Esperar `nullptr` puede dejarte dando vueltas."
+    ],
+    [
+      "Borrar de una lista doble significa que los vecinos deben pasar a ser vecinos entre sí. `pos` señala a un nodo real. Hay que reconectar los dos sentidos antes de liberar su memoria.",
+      "Dibuja `4 ↔ 9 ↔ 2` y señala el 9. Guarda el 4 en `izquierda` y el 2 en `derecha`. Haz que el siguiente de 4 sea 2 y que el anterior de 2 sea 4. Ahora puedes borrar el 9 y reducir el tamaño.",
+      "El centinela puede ser uno de los vecinos cuando borras un extremo. Comprueba que `pos` es un nodo de la lista y distinto del centinela antes de efectuar el borrado."
+    ],
+    [
+      "En un array dinámico, `n` es lo que estás usando y `capacidad` es el espacio reservado. Puedes tener cuatro elementos en ocho casillas. Si necesitas cambiar la capacidad, reservas otro bloque y trasladas solo los datos que cuenta la lista.",
+      "Con `n = 2`, copia `datos[0]` y `datos[1]` al bloque nuevo. Conserva el antiguo hasta terminar la copia. Libéralo, guarda la dirección nueva en `datos` y registra la capacidad nueva. El tamaño lógico sigue siendo 2.",
+      "La capacidad nueva debe poder contener los `n` elementos. Los punteros al bloque antiguo dejan de ser válidos después de `delete[]`."
+    ],
+    [
+      "Insertar en medio de un array exige abrir sitio sin perder datos. Desplaza primero el último hacia su derecha y continúa hacia atrás. Para borrar y cerrar un hueco, mueve los elementos que siguen una posición a la izquierda, avanzando desde el hueco.",
+      "Con `[4, 6, 8]`, quieres insertar 5 en la posición 1. Copia el 8 a la posición 3 y el 6 a la 2. Ya puedes escribir el 5 en la posición 1 y aumentar `n`. La copia empieza en el extremo donde hay sitio.",
+      "Si desplazas a la derecha empezando cerca de `pos`, puedes sobrescribir un elemento que todavía necesitas leer. Hace falta espacio para escribir en el índice `n`."
+    ],
+    [
+      "Cuando el bloque se llena, crecer una cantidad fija deja pocos huecos antes de la próxima copia. Duplicar la capacidad lleva más espacio libre de golpe y espacia las copias a medida que crece el array.",
+      "Si tienes dos casillas llenas, al insertar una tercera pasas a capacidad 4. Escribes en el índice 2 y aumentas `n`. La cuarta inserción cabe directamente y solo la quinta fuerza el salto a capacidad 8.",
+      "Si permites empezar con capacidad 0, define un primer crecimiento positivo. Duplicar cero deja cero casillas disponibles."
+    ],
+    [
+      "El coste amortizado analiza una secuencia completa. Algunas inserciones copian todo el array, pero muchas escriben en un hueco libre. Queremos justificar cuánto cuesta cada inserción de media en esa secuencia, incluso sin hacer suposiciones probabilísticas.",
+      "Con duplicación, para llegar a nueve elementos desde una casilla copias bloques de 1, 2, 4 y 8 elementos. Esa suma crece en proporción a lo insertado. El potencial `2 * n - capacidad` es otra forma de llevar la cuenta del margen disponible durante esta política de crecimiento.",
+      "Una inserción concreta todavía puede costar `O(n)`. `O(1)` amortizado describe el coste repartido de una secuencia. Basa el razonamiento en la política de duplicación."
+    ],
+    [
+      "Un array puede reducir su reserva si acaba usando pocas casillas. Si lo redujeras cada vez que queda justo a la mitad, alternar una inserción y un borrado cerca del límite podría forzar copias seguidas.",
+      "Con capacidad 16, la condición se activa al quedar como máximo 4 datos. Al reducir a 8 caben esos 4 y quedan huecos para que las siguientes inserciones sean baratas. La condición de capacidad mínima evita bajar indefinidamente.",
+      "Evalúa el umbral con el tamaño resultante del borrado. Comprueba que la capacidad reducida aún contiene todos los elementos."
+    ],
+    [
+      "Medir ayuda a comparar dos representaciones en una tarea concreta. `steady_clock` permite medir tiempo transcurrido de forma estable. Pon el cronómetro alrededor de la operación que quieres estudiar y mantén iguales las condiciones para ambas estructuras.",
+      "Prepara dos secuencias con los mismos valores. Lee el reloj, recórrelas en pruebas separadas y vuelve a leerlo. Repite con tamaños distintos. El tiempo `fin - inicio` incluye lo que hayas situado entre las dos lecturas del reloj.",
+      "Que una versión gane en una sola prueba no prueba una complejidad. Mantén fuera de la zona medida las impresiones y verifica que el programa usa el resultado calculado."
+    ],
+    [
+      "Una `forward_list` guarda enlaces en un solo sentido. `insert_after` inserta después de la posición que recibe. Para insertar antes del elemento actual necesitas conocer su predecesor.",
+      "En `[4, 8]`, `before_begin()` representa una posición especial previa al 4. Al insertar después de esa posición, el 2 se convierte en el primero. El 4 y el 8 conservan su orden.",
+      "`before_begin()` sirve como posición para ciertas operaciones. No intentes leer un valor con `*` sobre ella."
+    ],
+    [
+      "Los enlaces pueden guardarse como índices dentro de un array. Cada celda almacena su valor y el índice de la siguiente. Esto permite organizar los nodos en almacenamiento contiguo, aunque su orden lógico salte por el bloque.",
+      "En el fragmento, empieza con índice 0. El primer `siguiente` vale 2 y el de la casilla 2 vale 1. Visitas índices `0 → 2 → 1` y el `-1` indica que has terminado. Si se borran celdas, una lista de huecos permite reutilizar posiciones libres.",
+      "Sigue `c[i].siguiente` para avanzar por la lista. `++i` recorrería las celdas en orden físico. Comprueba la marca de fin antes de indexar."
+    ],
+    [
+      "En una lista autoorganizada puedes mover un nodo consultado al principio para que sea fácil encontrarlo en accesos siguientes. En esta variante ya tienes los punteros `anterior` y `encontrado`.",
+      "Con `3 → 8 → 5`, quieres mover el 8 al frente. Primero enlaza el 3 directamente con el 5. Después haz que el 8 apunte al 3, que era el primero. Por último, guarda el 8 como cabeza. Siguen existiendo exactamente los mismos nodos.",
+      "Si el nodo encontrado ya es la cabeza, déjalo en su sitio. La variante del fragmento requiere un predecesor válido para poder saltarlo."
+    ],
+    [
+      "Una plantilla deja que un mismo algoritmo trabaje con distintos tipos. `T` es el nombre provisional del tipo de elemento y se decide al llamar. Las operaciones del cuerpo deben tener sentido para el contenedor y el tipo que elijas.",
+      "Si pasas una `std::list<int>` con `[7, 2]`, `T` es `int`. `back()` obtiene el 2 y `push_back` añade otro 2. Con una lista de cadenas se repite el último texto. El `&` indica que se cambia la lista que se pasó.",
+      "Comprueba `empty()` antes de usar `back()`. Asegúrate de que la operación de copiar el último valor tiene sentido para el tipo del ejemplo."
+    ],
+    [
+      "Un iterador representa una posición. `begin()` da el comienzo y `end()` marca justo después del último elemento. `*p` lee el elemento en esa posición y `++p` lleva a la siguiente.",
+      "Si la lista contiene `[4, 9]`, `p` empieza sobre el 4. `anterior = *p` guarda el valor 4. Tras `++p`, el iterador ya señala al 9 pero la variable `anterior` conserva el 4.",
+      "Si `begin() == end()`, el rango está vacío. El iterador de final sirve para comparar. Comprueba que el iterador apunta a un elemento antes de usar `*p`."
+    ],
+    [
+      "Cuando borras el nodo señalado por un iterador, ese iterador ya no sirve para moverte. En `std::list`, `erase` devuelve la posición inmediatamente posterior. El bucle tiene una forma distinta de avanzar en cada rama.",
+      "En `[0, 0, 5]`, el primer borrado devuelve un iterador al segundo 0. La siguiente vuelta vuelve a evaluar esa posición y también la borra. Al llegar al 5, lo conserva y sí ejecuta `++p`.",
+      "Tras `p = lista.erase(p)`, deja que el bucle compruebe el nuevo `p` en la siguiente vuelta. Otro incremento saltaría un elemento y podría avanzar desde `end()`."
+    ],
+    [
+      "Para leer una implementación, busca qué guarda y cómo cambia su estado cada operación. En un vector hay una separación entre las posiciones que contienen valores y el espacio disponible para añadir más.",
+      "`reserve(12)` deja sitio para al menos doce elementos y el tamaño sigue en cero. `push_back(4)` crea el primer elemento. `clear()` destruye los elementos y devuelve el tamaño a cero, conservando la capacidad de la reserva.",
+      "`reserve` y `resize` hacen cosas distintas. Comprueba `size()` antes de acceder por índice, aunque el vector tenga espacio reservado."
+    ],
+    [
+      "Antes de programar en papel, escribe qué posiciones admite la operación y cómo debe quedar la estructura. Luego haz un dibujo o una tabla pequeña. Para comparar costes, cuenta por separado el trabajo para encontrar la posición y para cambiar la estructura.",
+      "Con tres elementos, insertar en 3 es añadir al final. Para borrar solo existen 0, 1 y 2. Si la lista está vacía, 0 es un lugar válido para crear su primer elemento. Usa estas tres situaciones para probar los límites del `if`.",
+      "Practica también vacío, un elemento y ambos extremos. En una lista mira las flechas y en un array mira los desplazamientos. En ambos comprueba el tamaño final."
+    ]
+  ],
+  [
+    [
+      "Una pila guarda elementos en orden de llegada pero solo permite actuar sobre el que se puso más recientemente. Ese extremo se llama cima. LIFO significa “último en entrar, primero en salir”.",
+      "Dibuja el 12 y coloca el 5 encima. `top()` permite mirar la cima. Después `pop()` retira el elemento visible y deja al anterior arriba. Sigue las instrucciones por separado para saber qué termina guardado en cada variable.",
+      "En `std::stack`, `pop()` no devuelve el elemento. Si lo necesitas, lee `top()` antes y comprueba con `empty()` que la pila tiene al menos uno."
+    ],
+    [
+      "Para apilar en una lista enlazada, la cima coincide con la cabeza. El nodo nuevo debe guardar su valor y una flecha hacia el nodo que antes estaba arriba. Después la variable `cima` pasa a señalar el nuevo.",
+      "Al principio `cima = nullptr`. El nodo del 4 se construye con un siguiente nulo. Al apilar el 9, el inicializador lee la cima antigua y construye `9 → 4`. Cuando acaba esa construcción, se actualiza `cima` al 9.",
+      "La `cima` del inicializador es el enlace anterior. Con `new Nodo{9, nullptr}` se perdería el acceso a la parte que estaba debajo."
+    ],
+    [
+      "Desapilar mueve la entrada una posición hacia abajo y libera el antiguo nodo superior. Para poder usar su flecha y también liberarlo, antes se guarda su dirección en una variable auxiliar.",
+      "En `9 → 4 → nullptr`, `fuera` señala al 9. La instrucción `cima = fuera->sig` cambia la entrada al 4. `delete fuera` libera el 9. Si quedaba un solo nodo, la cima recibe `nullptr`.",
+      "Lee el enlace antes de `delete`. `Nodo*& cima` hace que se actualice la cima original, y el `if` protege el caso en que ya estaba vacía."
+    ],
+    [
+      "En una pila sobre un array, `n` cuenta los datos visibles. La cima está en `n - 1` cuando hay datos. La primera posición libre para apilar es `n`.",
+      "Con `[3, 8]`, escribir 11 en la casilla 2 y después aumentar `n` extiende la pila. Al bajar `n` otra vez, 11 puede seguir físicamente en la casilla, pero queda fuera del tramo válido. El ejemplo obtiene la cima con la nueva cuenta.",
+      "Primero comprueba que puedes leer o sacar un dato. Si `n == 0`, `n - 1` no es una posición válida. Al apilar en un array dinámico lleno, redimensiona antes de escribir."
+    ],
+    [
+      "El código que usa la pila se llama cliente. Puede pedir `vacia`, `cima` y `desapilar` mediante una interfaz común. Con esas operaciones escribe el mismo bucle para una pila enlazada y para una pila sobre array.",
+      "Si apilas 7 y luego 2, ambas implementaciones permiten mirar 2, quitarlo, mirar 7 y quitarlo. Al final `vacia()` devuelve verdadero y el bucle termina. Eso es lo que debe observar el cliente en los dos casos.",
+      "El uso de la pila depende de su contrato. Meterse a mirar un puntero o un índice dentro de este bucle lo asociaría a una representación concreta."
+    ],
+    [
+      "Una cola sigue FIFO: el primero que entra es el primero que sale. Con una lista enlazada y dos punteros, las altas se hacen por `ultimo` y las salidas por `primero`.",
+      "Si está vacía y llega 6, tanto `primero` como `ultimo` señalan al 6. Si llega luego 8, escribe la flecha `6 → 8` en el nodo que era el último y guarda el 8 como nuevo `ultimo`. El 6 sigue esperando el primero.",
+      "Un último nulo señala el caso vacío. Crea el nuevo con `sig = nullptr` y aumenta `n` una sola vez, en las dos ramas de la inserción."
+    ],
+    [
+      "Desencolar retira el nodo del frente. El invariante en vacío es `primero == nullptr && ultimo == nullptr`. Por eso la rutina necesita comprobar qué queda después de adelantar el frente.",
+      "Con la cola `6 → 8`, adelantar `primero` lo deja sobre el 8 y `ultimo` ya señala ese nodo. Si desencolas el 8 después, `primero` queda nulo y también debes limpiar `ultimo` antes de liberar el nodo.",
+      "Si olvidas limpiar `ultimo` al vaciar, el próximo `encolar` intentaría enlazar a través de memoria liberada. Cuando regreses con éxito, `n` debe haber bajado en uno."
+    ],
+    [
+      "Una copia de cola debe conservar el orden de atención y reservar sus propios nodos. Recorre el origen desde el frente. Encola en el destino en el mismo orden en que encuentras los valores.",
+      "Para copiar `5 → 9 → 4`, encola 5, luego 9 y luego 4 en el destino vacío. En ambos, al desencolar primero saldrá 5. Para liberar uno, desencola sus nodos hasta agotarlo o sigue los enlaces guardando el siguiente antes de destruir cada nodo.",
+      "Asignar `destino.primero = origen.primero` compartiría la cadena. Si implementas una asignación completa, contempla que el destino ya contenga datos y que pueda coincidir con el origen."
+    ],
+    [
+      "Mira un array circular como posiciones numeradas que vuelven de la última a la primera. El índice lógico 0 es siempre el frente de la cola, aunque el frente esté físicamente en una casilla diferente.",
+      "Si `frente = 3` y la capacidad es 5, las posiciones físicas de los cuatro elementos son 3, 4, 0 y 1. Para el tercer dato lógico, `k = 2`, calcula `(3 + 2) % 5`. El resto hace que cruces el borde del array.",
+      "Para comprobar si la cola está vacía o llena usa `n`. La posición física del frente puede ser la misma en ambos estados. La fórmula requiere una capacidad positiva."
+    ],
+    [
+      "Una cola acotada usa un número fijo de casillas. Si queda espacio, el dato nuevo entra después de los `n` datos que ya están esperando. El módulo permite volver al principio si se alcanza el borde.",
+      "Con capacidad 4, frente en 3 y dos elementos, las posiciones usadas son 3 y 0. La próxima posición es `(3 + 2) % 4`, que queda en el índice 1. Después de escribir, incrementa `n`. El frente sigue señalando al primer turno.",
+      "Si `n == capacidad`, rechaza el alta antes de escribir. En ese estado la fórmula de la siguiente posición llevaría a una casilla todavía ocupada."
+    ],
+    [
+      "Al aumentar un buffer circular debes mantener el orden en que se atienden los datos. La nueva memoria puede empezar con el primero de la cola en la casilla 0. A eso se le llama desenrollar el buffer.",
+      "Si la cola usa las posiciones físicas `3, 4, 0, 1`, copia en ese orden a `0, 1, 2, 3` del array nuevo. Cada vuelta usa la capacidad antigua para encontrar el siguiente elemento. Tras copiar todos, coloca el frente en 0 y registra la nueva capacidad.",
+      "Copiar los índices físicos de menor a mayor cambiaría el orden de atención si la cola estaba partida. No actualices la capacidad usada para leer hasta que termine la copia."
+    ],
+    [
+      "Un deque permite insertar y retirar por sus dos extremos. Para insertar por delante en un array circular, busca la casilla que precede al frente actual y conviértela en el nuevo frente.",
+      "Con `cap = 5` y `frente = 0`, la casilla anterior es la 4. La fórmula `(frente + cap - 1) % cap` obtiene 4 y también funciona cuando el frente empieza en otra casilla. Escribe ahí y aumenta el tamaño.",
+      "En C++, `(-1) % 5` da `-1`, que no es índice válido. Al sumar `cap` antes de restar, el valor al que aplicas `%` es no negativo."
+    ],
+    [
+      "El último elemento de un deque ocupa la posición lógica `n - 1`. Tradúcela a una casilla física con el frente y la capacidad. Retirar por detrás reduce el tamaño conservando el frente.",
+      "Con frente 4, capacidad 5 y tres datos, la secuencia usa índices 4, 0 y 1. Lee el 1 mediante `(4 + 3 - 1) % 5`. Al reducir `n` quedan visibles las dos primeras posiciones de esa secuencia.",
+      "Comprueba que hay un elemento. Calcula la casilla final con el tamaño anterior al borrado o podrías leer el penúltimo."
+    ],
+    [
+      "`std::stack` y `std::queue` son adaptadores: exponen un conjunto de operaciones sobre un contenedor interno. Usa pila cuando sale el más reciente y cola cuando sale el primero que entró.",
+      "Encola primero 8 y luego 3. `front()` consulta el más antiguo y `pop()` lo retira. Si repitieras el orden de entrada en una `stack`, `top()` señalaría el 3.",
+      "En la cola `push` añade por detrás, `front` mira delante y `pop` quita delante. Comprueba `empty()` antes de consultar o retirar."
+    ],
+    [
+      "Para elegir representación, mira las operaciones que harás más a menudo. Una pila necesita un extremo, una cola necesita entrada por un lado y salida por otro, y un deque admite trabajo en ambos. También importa qué ocurre con las referencias o iteradores guardados al modificar la estructura.",
+      "En el ejemplo, `primero` se liga al elemento 18 mediante una referencia. Tras insertar 7 delante, el `front()` del deque pasa a ser 7. La referencia que guardaste sigue ligada al mismo 18 para esa operación en `std::deque`.",
+      "El nombre de una variable no la religa a una posición nueva. Las garantías de validez dependen de la estructura, de la operación y de si guardaste una referencia o un iterador."
+    ]
+  ],
+  [
+    [
+      "Un árbol organiza objetos en una jerarquía. La raíz es el punto de entrada. Una posición identifica un nodo concreto. Su etiqueta es lo que guarda ese nodo, y puede repetirse en otra posición.",
+      "Piensa en una carpeta `clase` con una subcarpeta `apuntes`. `raiz()` permite señalar `clase`. `primerHijo(p)` da la posición de `apuntes`. Solo después se consulta su texto con `etiqueta(h)`.",
+      "Puede haber dos nodos con la misma etiqueta. Para saber si dos posiciones son el mismo nodo, compara las posiciones. Comprueba que existen la raíz y el hijo según el contrato de la implementación."
+    ],
+    [
+      "Si un nodo guarda un vector de hijos, puedes ver a sus hermanos desde el vector de su padre. Para encontrar al hermano derecho, sube al padre, busca la posición del nodo en ese vector y luego avanza una posición.",
+      "Supón que el padre tiene `[L, M, N]` como hijos. Si `p` señala M, `find` devuelve la posición de M y `++it` queda sobre N. Para N, el siguiente iterador es `end()` y el código devuelve `nullptr`.",
+      "Una raíz carece de padre y el último hijo carece de hermano derecho. Antes de leer con `*it`, comprueba que el iterador se mantiene dentro del vector."
+    ],
+    [
+      "El puntero `primerHijo` baja un nivel. El puntero `hermanoDerecho` se mueve al siguiente hijo del mismo padre. Juntos permiten representar varios hijos usando dos enlaces por nodo.",
+      "Para un padre con hijos B, C y D, dibuja una flecha hacia B desde el padre y luego `B → C → D` entre hermanos. El `while` empieza en B, visita cada uno y acaba cuando el hermano derecho de D es nulo.",
+      "Usa la flecha de hermano para seguir en el mismo nivel. Para visitar además los descendientes de cada hijo, baja desde cada hijo mediante otra llamada o un recorrido equivalente."
+    ],
+    [
+      "El tamaño cuenta nodos. La altura mide la ruta más larga que baja desde un nodo hasta una hoja. Aquí la contamos en aristas: el árbol vacío tiene altura -1 y una hoja tiene altura 0.",
+      "En un árbol con una hoja directa y otro hijo que tiene una hoja propia, calcula primero las alturas de los hijos: 0 y 1. La raíz toma la mayor y suma 1 para contar el enlace que baja a ese hijo.",
+      "Para el tamaño sumarías las cantidades de todos los hijos y contarías el nodo actual. Para la altura interesa la mayor longitud entre las ramas."
+    ],
+    [
+      "Los recorridos llevan a los mismos nodos en distinto orden. Preorden visita la raíz antes de los dos hijos. Inorden visita izquierda, raíz y derecha. Postorden visita ambos lados antes de la raíz.",
+      "Si A tiene hijo izquierdo B y derecho C, preorden produce `A B C`, inorden `B A C` y postorden `B C A`. En el ejemplo se nota el postorden porque `push_back` ocurre después de las dos llamadas.",
+      "Para reconocer el recorrido, busca dónde se procesa el nodo actual respecto a las llamadas a izquierda y derecha. La llamada con nodo nulo termina de inmediato."
+    ],
+    [
+      "En un inorden, necesitas volver al nodo actual después de explorar su rama izquierda. Una pila guarda esas posiciones pendientes. La cima será el nodo más reciente que todavía falta visitar.",
+      "Con raíz 8, izquierdo 4 y derecho 10, apila 8 y luego 4 al bajar. Sin más hijos izquierdos, saca 4 y visítalo. Después sacarás 8, lo visitarás y comenzarás la rama derecha desde 10.",
+      "El bucle sigue si queda un nodo por explorar o si la pila contiene pendientes. Visitar al apilar daría un orden distinto."
+    ],
+    [
+      "Un recorrido por niveles atiende primero la raíz, después los hijos, luego los nietos. La cola conserva ese orden porque todo nodo nuevo espera detrás de los que ya conoce el recorrido.",
+      "Si A tiene hijos B y C y B tiene hijo D, tras sacar A la cola contiene B y C. Al sacar B, encolas D detrás de C. Por eso se visita `A, B, C, D`.",
+      "Encola la raíz solo si existe y cada hijo solo si su puntero es válido. Con una pila se exploraría primero la última rama que se añadió."
+    ],
+    [
+      "Un árbol binario de búsqueda, o ABB, usa un orden en cada nodo. Las claves menores están a la izquierda y las mayores a la derecha en la versión sin repetidos. Esa regla permite elegir una sola rama en cada comparación.",
+      "Busca 6 con raíz 8 e hijo izquierdo 4. Como 6 es menor que 8, vas a 4. Como es mayor que 4, vas hacia su hijo derecho. Si el enlace es nulo, la clave falta y ahí habría sitio para insertarla.",
+      "Compara con `p->valor`, el valor del nodo donde estés en esa vuelta. El coste sigue la altura del árbol. Un ABB muy inclinado puede exigir tantos pasos como nodos."
+    ],
+    [
+      "Para borrar en un ABB piensa en tres casos. Una hoja puede desaparecer. Un nodo con un hijo se puede sustituir por ese hijo. Con dos hijos puedes tomar el sucesor, que es el menor del subárbol derecho.",
+      "Si borras 8 y la derecha empieza en 12 con un hijo izquierdo 10, el sucesor es 10. Copia esa clave al nodo que ocupaba el 8. Después borra el 10 original dentro de la derecha y guarda la nueva raíz de ese subárbol.",
+      "Copiar el sucesor deja temporalmente dos claves iguales. Acaba el borrado en la rama derecha y vuelve a conectar el valor que devuelve `borrar()`. Aplica la misma idea a la raíz del árbol."
+    ],
+    [
+      "Un montículo binario representa un árbol completo, con el último nivel relleno desde la izquierda. En un max-heap, cada padre debe ser mayor o igual que sus hijos. El vector guarda los niveles uno tras otro.",
+      "Para un elemento en el índice 3, su padre está en `(3 - 1) / 2`, que da 1. El fragmento comprueba esta relación para todos los índices desde 1 porque la raíz ocupa el índice 0 y no tiene padre.",
+      "El máximo queda en la raíz y pueden aparecer elementos desordenados entre hermanos. Comprobar que todo el vector está ordenado sería pedir una condición distinta."
+    ],
+    [
+      "Al insertar un dato en un max-heap lo colocas en el primer hueco al final. Para arreglar el orden, subes el dato mientras supere a su padre. Al retirar el máximo se suele colocar el último valor en la raíz y bajarlo por el hijo mayor.",
+      "Desde `[9, 5, 6]`, añade 8 en el índice 3. Su padre está en el 1 y guarda 5, así que los cambias. Ahora el 8 tiene como padre al 9. La comparación indica que ya puede quedarse ahí.",
+      "Tras cada intercambio actualiza el índice del dato que se mueve. Al bajar, gana el hijo mayor entre los que existan, para mantener el orden con ambos."
+    ],
+    [
+      "`heapify` construye un montículo en el propio vector. Las hojas ya cumplen la regla por sí solas. Empieza por el último padre y sube por los índices arreglando cada subárbol con `bajar`.",
+      "Con seis elementos, los índices 3, 4 y 5 son hojas. El último padre está en `6 / 2 - 1`, el índice 2. Bájalo si hace falta, después hazlo con 1 y por último con 0. Cada vez que arreglas un padre, sus dos subárboles ya están preparados.",
+      "Si empiezas reparando la raíz, sus ramas pueden incumplir todavía la regla del heap. En el bucle del ejemplo `i` es un `int` para poder terminar cuando se vuelve negativo."
+    ],
+    [
+      "Heapsort mantiene dos zonas. Al principio todo es un max-heap. En cada pasada coloca su máximo al final de la zona activa, incorpora esa casilla a la parte ya ordenada y repara lo que queda del montículo.",
+      "Si el heap de ejemplo es `[9, 4, 6]`, cambia el 9 con el último dato. El 9 queda fijado al final. Ahora `bajar` solo puede tocar las dos primeras posiciones. La siguiente pasada fija el máximo de esas dos en su casilla definitiva.",
+      "El límite que recibe `bajar` es el tamaño de la región activa después de retirar el máximo. Si incluyes la parte ordenada, el máximo anterior puede volver a moverse."
+    ],
+    [
+      "Para quedarte con los `k` números mayores, basta guardar hasta `k` candidatos. En un min-heap el dato de la cima es el menor de los guardados, justo el que podría ser expulsado cuando llega uno superior.",
+      "Para `k = 2`, al leer 4 y 9 guardas ambos. Si ves luego 1, queda fuera. Cuando llega 6, supera al 4, así que retiras el 4 y metes el 6. Guardas 6 y 9 después de procesar esos cuatro datos.",
+      "Que la pregunta diga “mayores” no obliga a usar un max-heap. Aquí la comparación útil es contra el menor de los candidatos. Comprueba `k > 0` antes de usar la cima."
+    ],
+    [
+      "Un AVL es un ABB que limita la diferencia de altura entre las dos ramas de cada nodo. Con la convención del código, `factor = altura(derecha) - altura(izquierda)`. Un factor positivo indica que la derecha es más alta.",
+      "Una hoja tiene dos hijos nulos de altura -1 y factor 0. Si a una hoja le añades un hijo izquierdo de altura 0, su factor pasa a -1. Con una rama izquierda de altura 1 y derecha vacía, el factor queda en -2 y hay que corregirlo.",
+      "Lee la fórmula de factor que usa el ejercicio antes de interpretar el signo. Tras cambiar enlaces, actualiza las alturas de abajo hacia arriba."
+    ],
+    [
+      "Una rotación cambia la raíz de un subárbol manteniendo el orden de sus claves. LL y RR se arreglan con una rotación simple. LR y RL necesitan enderezar primero al hijo y después rotar la raíz antigua.",
+      "Para girar a la derecha, el hijo izquierdo `nueva` sube. Su rama derecha queda entre `nueva` y `p` por orden de claves: por eso se engancha como izquierda de `p`. Luego `p` se engancha como derecha de `nueva`. Calcula primero la altura de `p`, que queda abajo.",
+      "Conserva el subárbol intermedio antes de cambiar el enlace. Devuelve `nueva` y usa ese retorno para reconectar con el padre o cambiar la raíz global."
+    ],
+    [
+      "Un nodo de un árbol B puede guardar varias claves ordenadas. Sus hijos cubren los intervalos que separan esas claves. Con dos claves hay tres intervalos posibles, desde los valores menores hasta los mayores.",
+      "Imagina un nodo con `[10, 20]`. Para 15, `lower_bound` se coloca en la clave 20, que tiene índice 1, y permite elegir el hijo intermedio. Para 25, queda en `end()`, cuya distancia desde `begin()` es 2, el índice del último hijo.",
+      "`end()` es válido para calcular la posición del intervalo pero no para leer `*it`. Cuando el nodo es una hoja, una búsqueda sin coincidencia termina ahí."
+    ],
+    [
+      "Si un nodo supera el máximo de claves tras insertar, se puede dividir. La clave central sube al padre, las menores quedan en el nodo izquierdo y las mayores pasan al derecho. En un nodo interno también se reparten sus hijos por intervalos.",
+      "Si las claves son `[4, 8, 12, 16, 20]` y el corte `t` vale 2, guarda 12 para promoverlo. Copia `[16, 20]` al hermano derecho y conserva `[4, 8]` a la izquierda. En el padre, inserta la clave promovida entre las referencias a ambos nodos.",
+      "La clave promovida pertenece al padre, así que se retira de los dos hijos. Si se divide la raíz, una nueva raíz recibe la clave promovida y enlaza las dos mitades."
+    ],
+    [
+      "Elige por la pregunta que haces a los datos. `set` guarda claves únicas en orden. `map` permite asociar a cada clave un dato, como un contador. `priority_queue` permite retirar primero el dato con mayor prioridad según su comparación.",
+      "Con 9, 3 y 9, `set` guarda 3 y 9. El `map` incrementa el contador de cada número al recorrer la entrada, así que conserva la frecuencia del 9. La cola de prioridad recibe cada elemento del conjunto y ofrece en la cima el mayor con su comparación por defecto.",
+      "Si necesitas frecuencias, cuenta a partir de la secuencia original. Iterar sobre un conjunto ya ha descartado los duplicados."
+    ],
+    [
+      "Si en un examen cambian los nombres de los campos, tradúcelos a relaciones conocidas. Averigua qué enlace baja al primer hijo y cuál corre por los hermanos. Luego elige cuándo visitar el nodo respecto a las llamadas recursivas.",
+      "En el fragmento, `enlace` lleva al primer hijo y `colega` al siguiente hermano. Si la raíz tiene hijos B y C y B tiene a D, el bucle visita B, baja a D y solo después avanza a C. Haz el dibujo y sigue una flecha cada vez.",
+      "El bucle ya se encarga de los hermanos. Define con claridad qué cubre `recorrerDescendientes` para que procesar un hijo no repita el recorrido de los siguientes hermanos."
+    ]
+  ],
+  [
+    [
+      "Un diccionario asocia una clave a un valor. Piensa en una ficha: la clave te dice qué ficha buscar y el valor es lo que hay escrito en ella. Si vuelves a guardar la misma clave, puedes cambiar lo que dice esa ficha.",
+      "`notas[12] = 4` crea una entrada para 12. `notas[12] = 0` modifica su valor. Cuando `find(12)` busca la clave obtiene un iterador al par que sigue guardado. Para comprobar si faltaba, compararías con `notas.end()`.",
+      "Una clave que guarda cero sigue presente. Para consultar si existe una clave sin crearla, usa `find` o `count`. Leer con `[]` puede crear la entrada si falta."
+    ],
+    [
+      "Un diccionario se puede representar con distintas estructuras. Con un vector ordenado, localizar la posición de una clave es rápido mediante búsqueda binaria, pero insertar en medio cuesta porque hay que mover elementos posteriores.",
+      "Para insertar 5 en `[2, 8, 13]`, `lower_bound` localiza el primer valor que sea al menos 5: el 8. `insert` coloca 5 en su posición y desplaza 8 y 13 a la derecha. Si buscas una clave existente, comprueba la igualdad en el lugar encontrado.",
+      "`lower_bound` también devuelve una posición si la clave falta. Para distinguir búsqueda de inserción, compara con `end()` y comprueba el valor antes de concluir que existía."
+    ],
+    [
+      "Si las claves son enteros de un intervalo pequeño, puedes usar cada clave como índice. La casilla permite llegar directamente al dato. Otro array marca si esa casilla corresponde a una clave que se ha insertado.",
+      "Para ocho claves posibles, reserva los índices 0 a 7. El fragmento escribe saldo 0 en el índice 6 y marca `presente[6]`. Si el índice 5 tiene saldo 0 por inicialización y `presente[5]` vale falso, su significado es distinto.",
+      "Valida el rango antes de indexar. La memoria depende del intervalo de claves posibles, incluso cuando solo se guardan unos pocos datos."
+    ],
+    [
+      "Una función hash transforma una clave en una casilla o cubeta. Tomar el resto divide los enteros entre un número fijo de cubetas. Si dos claves distintas caen en la misma, hay una colisión.",
+      "Con seis cubetas, 0 deja resto 0 y 3 deja resto 3. Al sumar 6 a cualquiera, el resto se repite. Anota una cuenta por cubeta para ver que esos datos se concentran en pocas posiciones aunque el vector tenga seis.",
+      "Dos claves con el mismo resto siguen siendo claves distintas. La función hash elige dónde empezar a mirar y la estructura todavía debe resolver la colisión y comprobar igualdad."
+    ],
+    [
+      "Puedes construir un hash de texto leyendo una letra cada vez. La regla de Horner dice que tomes el acumulado anterior, lo multipliques por la base y le sumes el número de la letra siguiente. Así conservas información del orden de las letras.",
+      "Con base 31 y siete cubetas, `a` aporta 1 y `b` aporta 2. Para `ab`, pasa de `h = 0` a `(0 * 31 + 1) % 7`. En el segundo paso usa ese nuevo `h`, multiplícalo por 31, suma 2 y vuelve a tomar el resto.",
+      "El `h` inicial se pone una vez por palabra. Reiniciarlo en cada carácter haría que solo influyera la letra final. El mapeo de este ejemplo está pensado para letras minúsculas del alfabeto usado."
+    ],
+    [
+      "Una colisión aparece cuando intentas guardar una clave distinta en una cubeta ya elegida por otra. Este fragmento cuenta choques con un vector de marcas, como una prueba para estudiar el reparto de la función.",
+      "Con siete cubetas, 2 y 4 activan casillas distintas. Al calcular `9 % 7`, obtienes el mismo índice que para 2. La marca ya está puesta, por lo que aumenta `choques` antes de dejarla activa.",
+      "El vector de marcas solo lleva la cuenta de si se usó una cubeta. Para un diccionario real necesitas guardar y comparar las claves y poder recuperar cada valor."
+    ],
+    [
+      "En una tabla con encadenamiento, cada cubeta es una lista. Varias claves pueden compartir cubeta porque cada nodo almacena su clave, su valor y un enlace al siguiente. El puntero de la cubeta permite entrar por la cabeza.",
+      "El nodo previo guarda la clave 7. Para añadir la clave 12 delante, el `sig` del nuevo nodo recibe la dirección de `previo`. Luego `cabeza` se coloca sobre el nodo nuevo. Siguiendo `cabeza->sig` puedes llegar a la clave 7.",
+      "En una inserción de diccionario, busca primero la clave exacta si el contrato exige actualizarla. Si añades un nodo, conserva la antigua cabeza en el enlace nuevo."
+    ],
+    [
+      "Borrar de una cubeta exige cambiar el enlace que llega al nodo retirado. Ese enlace puede ser la cabeza o el campo `sig` de otro nodo. `Nodo** enlace` guarda la dirección del puntero que hay que editar.",
+      "Al principio `enlace` apunta a la variable `cabeza`, así que `*enlace` es el puntero al nodo 4. Al avanzar, `enlace` pasa a señalar el campo `sig` de ese nodo. Cuando se encuentra 11, se cambia ese campo para que salte al siguiente.",
+      "Los nodos del ejemplo son variables locales, por eso solo se desenlazan. En una tabla que posea nodos creados con `new`, guarda la víctima, reconecta y libera ese nodo exactamente una vez."
+    ],
+    [
+      "El factor de carga es la relación entre el número de entradas y el de cubetas. Si la tabla se llena demasiado puede aumentar los choques o la longitud de las cadenas. Rehash significa repartir de nuevo las claves en una tabla con otra capacidad.",
+      "La clave 17 ocupa la cubeta 2 si haces módulo 5. Con 11 cubetas, la fórmula la lleva a la 6. Por eso se recorre el contenido anterior y se calcula el índice de nuevo para cada clave en la tabla renovada.",
+      "Copiar cada cubeta antigua al mismo índice dejaría algunas claves donde la búsqueda nueva nunca miraría. Usa la nueva capacidad en todos los cálculos del reparto."
+    ],
+    [
+      "En sondeo lineal, cada casilla guarda como máximo una entrada. Si tu posición inicial está ocupada por otra clave, miras la siguiente. Al llegar al borde vuelves al índice 0 con el operador `%`.",
+      "Si empiezas en 4 con capacidad 5, el orden generado es `4, 0, 1, 2, 3`. Cada paso mira una casilla distinta. Si llegas a cinco intentos, habrás examinado una vuelta completa.",
+      "Limita el sondeo a la capacidad. Una tabla llena podría dar vueltas para siempre si esperas encontrar una casilla libre sin contar los pasos."
+    ],
+    [
+      "Una tabla con sondeo puede distinguir tres estados: libre desde el inicio, ocupada y borrada. Una lápida marca un borrado y conserva la información de que otras claves pudieron saltar por esa casilla al insertarse.",
+      "La clave 4 empieza su búsqueda en la posición 1 porque `4 % 3` da 1. Encuentra una lápida y continúa a la 2, donde está la clave. Para insertar, recuerda la primera lápida disponible y continúa buscando hasta comprobar si la clave ya existía.",
+      "Detente al encontrar una casilla libre desde el inicio o al completar una vuelta. Si paras en la primera lápida, algunas claves presentes parecerán ausentes."
+    ],
+    [
+      "`unordered_map` asocia una clave a un valor con hash. `unordered_set` guarda solo las claves. Puedes consultar pertenencia sin que importe su posición y el recorrido no promete orden alfabético ni numérico.",
+      "Si `sur` falta, `visitas[\"sur\"]` crea su contador entero con valor cero y `++` lo aumenta. En cambio, `find(\"norte\")` solo lo busca y devuelve `end()` si falta. La tabla permanece con sus datos anteriores.",
+      "Para preguntar por una clave sin crearla, usa `find` o `count`. Si el orden de salida es importante, elige una estructura con esa garantía o prepara un orden explícito."
+    ],
+    [
+      "Una clave compuesta tiene varios campos. Aquí dos puntos coinciden si coinciden `x` e `y`. La función hash mezcla datos de los dos campos para encontrar una cubeta. Si dos claves son iguales, sus hashes deben coincidir.",
+      "Piensa en `(2, 5)` y `(2, 7)`. Comparten `x` y se distinguen en `y`. La igualdad comprueba ambos valores. El cálculo de hash también usa ambos. `reserve(40)` prepara capacidad para la cantidad esperada de entradas.",
+      "Dos claves distintas todavía pueden compartir hash. La comprobación de igualdad es la que decide si apuntan a la misma entrada. Reservar espacio no inserta 40 claves."
+    ],
+    [
+      "Un trie guarda palabras como caminos. Cada paso añade una letra y cada nodo tiene una marca `final` para indicar si la ruta hasta ahí forma una palabra guardada. Un camino también puede existir porque es el inicio de una palabra más larga.",
+      "Con `sol`, sigue la ruta `s → o → l`. `so` ya se puede recorrer y sirve como prefijo. Para guardar también `so` como palabra, activa la marca `final` únicamente en el nodo de `o` de ese camino. La ruta a `sol` se conserva.",
+      "Para buscar una palabra completa, recorre sus letras y revisa `final`. Para saber si hay un camino con ese prefijo, basta llegar al nodo del prefijo."
+    ],
+    [
+      "Los hijos de un trie pueden guardarse en un array de posiciones por letra, un mapa ordenado o una tabla hash. Un array llega directamente a una posición, pero reserva espacio para todo el alfabeto en cada nodo. Las otras opciones guardan solo hijos que existen.",
+      "En el ejemplo, la `m` se traduce al índice `m - a`, que da 12 en el alfabeto usado. Ahí se escribe la dirección de `hoja`. Los demás punteros arrancan nulos gracias a las llaves de inicialización.",
+      "Valida el carácter antes de obtener su índice. Un array de 26 casillas para `a` a `z` requiere ese rango. Si necesitas mantener un orden de salida, comprueba cuál ofrece tu representación."
+    ],
+    [
+      "Para autocompletar, primero localiza el nodo del prefijo. Desde él, recorre sus descendientes con una ruta de texto. Cada nodo con `final` aporta una palabra completa. La ruta cambia al bajar a otro hijo y se restaura al volver.",
+      "Con `sol` y `sopa` y el prefijo `so`, al visitar la rama `l` añades esa letra y puedes guardar `sol`. Al volver, `pop_back` deja `so` otra vez. Así la rama de `p` empieza con `so` y no arrastra la `l` anterior.",
+      "Empareja cada `push_back` de una letra con su `pop_back` tras la llamada. Comprueba también `final` en el nodo del prefijo por si coincide con una palabra guardada."
+    ],
+    [
+      "Elige la estructura según la consulta. Una tabla hash funciona bien para claves exactas, un árbol ordenado permite consultar intervalos y un trie facilita llegar a un prefijo. Considera el coste de memoria y qué orden debe tener el resultado.",
+      "En el mapa del ejemplo, `lower_bound(\"ca\")` encuentra la primera clave que podría comenzar por `ca`. Puedes avanzar mientras las claves sigan empezando por esas letras. Al llegar a `eco`, el grupo ya se acabó.",
+      "`lower_bound` también puede devolver la primera clave mayor que no comparte el prefijo. Comprueba el prefijo en cada posición antes de añadir la clave al resultado."
+    ],
+    [
+      "Un experimento de búsqueda necesita definir qué consultas se harán y qué se medirá. Puedes contar aciertos de consultas individuales, guardar tiempos o comparar cantidad de memoria. Elige la medida que responda a tu pregunta.",
+      "En las consultas `era, sur, era`, `count` vale 1 cada vez que se consulta `era` y 0 para `sur`. El acumulador cuenta dos aciertos aunque ambos correspondan a una única palabra almacenada.",
+      "Explica si cuentas aciertos por consulta o claves distintas encontradas. Para comparar tiempos entre representaciones, usa las mismas palabras y consultas en ambas."
+    ]
+  ],
+  [
+    [
+      "Un grafo tiene vértices, que son los puntos, y aristas, que son las conexiones. Una arista dirigida tiene origen y destino. El grado de entrada cuenta cuántas aristas llegan a un punto y el grado de salida cuántas parten de él.",
+      "Lee cada triple como `origen, destino, peso`. Para contar entradas al vértice 1, mira las segundas columnas. La ruta que parte de 1 hacia 0 corresponde a una salida, aunque también intervenga el vértice 1.",
+      "El peso es un dato asociado a la arista. Para calcular el grado, cuenta aristas en la dirección que pide el enunciado."
+    ],
+    [
+      "Un camino une vértices siguiendo conexiones. Un ciclo vuelve al vértice inicial. Un grafo no dirigido es conexo si puedes llegar desde un vértice a todos los demás. En ese caso y con al menos un vértice, tener `n - 1` aristas caracteriza un árbol.",
+      "Cinco vértices en una cadena tienen cuatro aristas y forman un árbol. Si cierras un triángulo entre tres y unes los dos restantes solo entre sí, también cuentas cuatro aristas. Al recorrer desde el triángulo quedan dos vértices sin alcanzar.",
+      "Comprueba la conexión además de la cantidad de aristas. Para estudiar densidad, compara las que hay con las posibles según sea dirigido o no y según las reglas sobre lazos."
+    ],
+    [
+      "El TAD Grafo describe qué puedes pedir, como añadir una arista o consultar vecinos. Una representación sencilla es una lista de pares. Cada par guarda los dos extremos de una conexión.",
+      "Con conexiones no dirigidas `(2, 0)`, `(3, 2)` y `(0, 3)`, pregunta por los vecinos de 2. En la primera arista 2 está a la izquierda, en la segunda a la derecha. En ambos casos guardas el extremo opuesto. La tercera no afecta.",
+      "Para un grafo dirigido, comprueba solo el origen cuando el enunciado pide vecinos de salida. Con una lista de aristas, buscar vecinos puede requerir mirar todos los pares."
+    ],
+    [
+      "Una matriz de adyacencia tiene una fila por origen y una columna por destino. La casilla `[u][v]` describe la arista de `u` hacia `v`. En un grafo ponderado, la casilla puede guardar el peso y un valor especial puede marcar ausencia.",
+      "Al crear tres filas se rellenan con `ausente`. Luego escribir `a[2][0] = 0` añade un arco de peso cero. Su casilla opuesta, `a[0][2]`, conserva la marca de ausencia. Dibuja la flecha para comprobar cuál de las dos consultas detecta una conexión.",
+      "Si el peso 0 está permitido, usa una marca distinta y resérvala para ausencia. En un grafo no dirigido guarda también la casilla simétrica."
+    ],
+    [
+      "Transponer un grafo dirigido es invertir todas sus flechas. En la matriz pasas `a[u][v]` a `transpuesta[v][u]`. Para contar recorridos de dos pasos entre dos puntos, prueba cada vértice `k` como parada intermedia.",
+      "Para ir de 0 a 3 en dos pasos comprueba `0 → k` y `k → 3`. Con una matriz de ceros y unos, el producto es 1 solo si existen las dos aristas. En el fragmento puedes dibujar las dos rutas pasando por 1 y por 2.",
+      "El producto cuenta recorridos de dos aristas en una matriz binaria. En una matriz que contiene pesos, esos productos ya no representan directamente cantidades de rutas."
+    ],
+    [
+      "Una lista de adyacencia da a cada vértice una colección de vecinos. En un grafo simple no dirigido, una conexión entre dos vértices se guarda en ambos sentidos para poder recorrerla desde cualquiera.",
+      "Tras añadir `0 — 3`, junto a 0 se anota 3 y junto a 3 se anota 0. Si recorres los vecinos desde 0 puedes llegar a 3 y también puedes volver. Ambas anotaciones describen la misma arista, así que `aristas` sube una vez.",
+      "En un grafo simple comprueba que la arista no existía antes de subir el contador. Mantén las dos anotaciones coherentes también al borrar."
+    ],
+    [
+      "Si el orden de una vecindad es libre, puedes borrar una entrada copiando el último dato sobre el hueco y retirando la última casilla. Para transponer listas dirigidas, recorre cada arco original y añade el inverso a la lista de su destino.",
+      "Para borrar el 4 en `[1, 4, 6, 8]`, `find` localiza su posición y `back()` obtiene 8. Lo escribes donde estaba el 4 y `pop_back()` retira el 8 duplicado al final. Para invertir `u → v`, añade `u` a `transpuesta[v]`.",
+      "Asegúrate de que `find` tuvo éxito antes de escribir en `*p`. Si el orden de vecinos determina la salida pedida, comprueba si puedes cambiarlo."
+    ],
+    [
+      "Cuando los vértices tienen nombres, puedes usar un diccionario por cada vértice. Cada vecino se identifica por su nombre y el valor asociado puede ser el peso. El mapa exterior permite encontrar la vecindad de un vértice.",
+      "`red[\"A\"][\"B\"] = 4` guarda el peso para A hacia B y el otro lado mantiene la conexión simétrica. Si después asignas 6 al mismo par, cambias el peso de la arista existente. `red.at(\"A\").count(\"B\")` consulta la presencia en la vecindad de A.",
+      "`at` supone que A existe y puede lanzar si falta. Si todavía no sabes si el vértice está registrado, búscalo primero. Leer con `[]` puede crear datos ausentes."
+    ],
+    [
+      "La mejor representación depende de lo que vas a preguntar. Una matriz permite consultar enseguida una casilla. Las listas permiten ver solo los vecinos existentes. Una lista global de aristas puede ser suficiente si tu tarea recorre todas las conexiones juntas.",
+      "Con 8.000 vértices y 12.000 aristas simples no dirigidas, la matriz requiere `8.000 × 8.000` celdas. Las listas guardan dos entradas por arista y una cabecera por vértice. Distingue cuántas posiciones se reservan de cuánto cuesta una operación concreta.",
+      "Al recorrer una fila de matriz examinas todos los vértices posibles. Con listas recorres la vecindad real. Incluye también los vértices aislados al contar cabeceras."
+    ],
+    [
+      "DFS significa búsqueda en profundidad. Desde un vértice explora una rama hasta que ya no hay vecinos nuevos y entonces vuelve. `visto` evita procesar dos veces un punto. `padre` guarda desde dónde se descubrió por primera vez.",
+      "Si 0 tiene vecinos 1 y 2 y 1 permite llegar a 3, al procesar 1 se explora 3 antes de volver a considerar el siguiente vecino de 0. Antes de llamar a `visita(v, ...)`, deja escrito `padre[v] = u` para conservar esa ruta.",
+      "Marca el vértice actual antes de visitar vecinos. Si lo marcas al volver, una conexión que regresa a un vértice anterior podría repetir la recursión."
+    ],
+    [
+      "Un DFS puede guardar el orden de dos momentos para cada vértice. La entrada se apunta nada más llegar y la salida se apunta cuando ya se han examinado sus vecinos y completado las llamadas que cuelgan de él.",
+      "Con una sola rama `0 → 1` y reloj en 0, entra en 0, luego en 1, sale de 1 y por último sale de 0. Cada evento toma la lectura actual de `reloj` y luego lo incrementa. Los dos tiempos de 1 quedan dentro del intervalo de 0.",
+      "Pasa el reloj por referencia para mantener una única cuenta. Inicializa `entra` con la marca de ausencia que comprueba el algoritmo."
+    ],
+    [
+      "Puedes hacer DFS sin escribir llamadas recursivas usando una pila de vértices pendientes. Sacas el de arriba, compruebas si ya fue visitado y, si lo procesas por primera vez, pones sus vecinos en espera.",
+      "Si los vecinos están en orden `[1, 2]`, apilar primero 2 y luego 1 hace que 1 salga antes. Por eso el fragmento recorre con `rbegin()` y `rend()`. Si otro vértice dejó pendiente una copia del mismo nodo, `visto[u]` permite descartarla al sacar.",
+      "El orden depende de cómo enumeras y apilas los vecinos. En esta versión, con marca al extraer, conserva la comprobación al sacar para evitar visitas repetidas."
+    ],
+    [
+      "BFS significa búsqueda en anchura. Explora primero lo que está a un salto, luego a dos y después a tres. La cola hace que los vértices descubiertos antes se procesen antes. `dist` cuenta aristas desde el origen.",
+      "Si empiezas en 0 y alcanzas directamente 1 y 2, ambos reciben distancia 1 y quedan en espera. Si al procesar 1 descubres 3, escribes distancia 2 y `padre[3] = 1`. Un segundo camino que después llegue a 3 lo encuentra ya marcado.",
+      "Marca distancia y padre al encolar, para que el mismo vértice no entre varias veces. Inicializa el origen con distancia 0 y los desconocidos con -1."
+    ],
+    [
+      "La distancia de BFS indica cuántas aristas tiene un camino mínimo por saltos. El vector `padre` permite recuperar los vértices concretos. Empieza por el destino y tira del hilo de padres hasta el origen.",
+      "Si 5 se descubrió desde 2 y 2 desde 0, recoges `5, 2, 0`. Al encontrar el padre `-1` del origen se acaba la cadena. `reverse` cambia la lista a `0, 2, 5`, que va en el sentido de salida del camino.",
+      "Comprueba primero si el destino es alcanzable. Si hay pesos distintos, el camino con menos aristas puede costar más que otro con más saltos."
+    ],
+    [
+      "En un grafo no dirigido, una componente conexa agrupa todos los vértices que pueden alcanzarse entre sí. DFS o BFS desde uno de ellos puede marcar el grupo completo. Después se busca algún vértice que siga sin grupo.",
+      "Con una arista entre 0 y 1 y el vértice 2 aislado, el primer recorrido desde 0 pinta 0 y 1. El `for` llega luego a 1 y comprueba que tiene grupo. Al llegar a 2 inicia otro recorrido, que solo marca 2.",
+      "El bucle externo es lo que garantiza revisar también los vértices aislados. Aumenta el contador una vez por recorrido nuevo, después de marcar todos sus vértices."
+    ],
+    [
+      "Para detectar ciclos dirigidos con DFS, usa tres estados. Blanco significa que no se ha visitado, gris que sigue en la rama actual y negro que ya se terminó. Una arista hacia un gris vuelve a un vértice de esa rama y cierra un ciclo.",
+      "En `0 → 1 → 2 → 0`, cuando estás en 2 la llamada de 0 sigue activa, por eso 0 permanece gris. En cambio, una arista a un vértice negro puede apuntar a una rama terminada sin cerrar la ruta actual.",
+      "Pon el gris al entrar y el negro al finalizar todas las llamadas de esa rama. Para comprobar un grafo entero, inicia DFS también desde los vértices que sigan blancos."
+    ],
+    [
+      "Un grafo es bipartito si puedes dividir los vértices en dos grupos y todas las aristas cruzan entre los grupos. Usa colores 0 y 1 para representarlos. Cuando descubres un vecino, asígnale el color contrario al tuyo.",
+      "En `A — B — C`, si A tiene color 0, B recibe 1 y C recibe 0. Si añades `C — A`, al comprobar esa arista encuentras el mismo color en los extremos y detectas el conflicto.",
+      "Si un vecino ya tiene color, comprueba si es compatible. Repite desde componentes que queden sin pintar para cubrir todo el grafo."
+    ],
+    [
+      "Una vecindad se puede calcular en el momento, como las casillas válidas junto a una celda. Otra opción es guardar todos los vecinos seguidos en un único vector y guardar aparte dónde empieza el tramo de cada vértice.",
+      "Con `inicio = [0, 2, 2, 3]`, el vértice 0 usa las posiciones 0 y 1 de `vecinos`. El vértice 1 empieza y termina en 2, así que no visita ninguna. El último número de `inicio` delimita el tramo final.",
+      "El extremo `inicio[u+1]` queda excluido. Dos límites iguales indican una vecindad vacía. Guarda una posición extra en `inicio` para poder consultar el último vértice."
+    ]
+  ]
+];
+
+</script><script>
 
 "use strict";
 const $=s=>document.querySelector(s), root=$("#main"), side=$("#sideNav"), search=$("#searchBox"), meta=DATA.meta, courses=DATA.topics, cat=DATA.catalog;
@@ -5320,6 +6011,17 @@ function row(title,desc,url,i="",tail=""){return `<a class="srow" href="${E(url)
 function tag(s){return `<span class="pill">${E(s)}</span>`}
 function token(code){return String(code).split(/(\/\/[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:bool|int|double|float|char|void|const|static|return|if|else|for|while|class|struct|public|private|new|delete|nullptr|true|false|auto|using|template|include|throw|override|unsigned|long|friend|virtual|break|continue)\b)/g).map((w,i)=>i%2?`<span class="${w.startsWith("//")?"codecom":/^["']/.test(w)?"codestr":"codekey"}">${E(w)}</span>`:E(w)).join("")}
 function codebox(s){return `<pre><code>${token(s)}</code></pre>`}
+function studyText(text) {
+  return String(text).split(/(`[^`\n]+`)/g).map((part, i) =>
+    i % 2 ? `<code>${E(part.slice(1, -1))}</code>` : E(part)
+  ).join("");
+}
+function lessonCode(source) {
+  const rows = source.split("\n").map((line, i) =>
+    `<span class="lesson-code-line"><span class="lesson-code-number" aria-hidden="true">${i + 1}</span>${token(line)}</span>`
+  );
+  return `<pre class="lesson-code" tabindex="0" aria-label="Ejemplo de código C++"><code>${rows.join("\n")}</code></pre>`;
+}
 function nav(){let links=[["inicio","▦","Inicio"],["taller","⌘","Banco de ejercicios"],["parejas","⇄","Repaso equilibrado"],["repasos","↺","Repasar un tema"],["biblioteca","≡","Biblioteca de algoritmos"],["progreso","◴","Mi progreso"]];side.innerHTML=`<div class="navlabel">Aula de estudio</div>`+links.map(([u,ico,t])=>`<a href="#${u}" class="navlink ${area===u||(u==="biblioteca"&&area==="fuente")?"active":""}"><span class="navicon">${ico}</span>${t}</a>`).join("")+`<div class="navlabel space">Temario de clase</div>`+meta.short.map((t,i)=>`<a href="#tema/${i}" class="navlink ${["tema","leccion","ejercicio","repaso"].includes(area)&&i===topic?"active":""}"><span class="navnum">${pad(i+1)}</span>${E(t)}</a>`).join("")+`<button class="btn mobileonly" id="closemenu">Cerrar menú</button>`;let cm=$("#closemenu");if(cm)cm.onclick=closeMenu}
 function closeMenu(){document.body.classList.remove("menu-open");$("#toggleMenu").setAttribute("aria-expanded","false")}
 function moduleCard(t,i){let [tint,tone]=palettes[i];return `<a class="card" href="#tema/${i}" style="--tint:${tint};--tone:${tone}"><div class="cardtop"><span class="ctag">Tema ${pad(i+1)}</span><canvas aria-hidden="true" data-art="${i}"></canvas></div><div class="cardbody"><h3>${E(meta.titles[i])}</h3><p>${E(meta.desc[i])}</p><div class="carddetails">${t.lessons.length} lecciones · ${t.exercises.length} ejercicios</div></div></a>`}
@@ -5343,8 +6045,8 @@ function home(){
   const title = last?.title || courses[0].lessons[0].title;
   const label = last ? "Continuar donde lo dejé" : "Empezar la primera lección";
   const notes = last ? `${meta.short[last.topic]} · ${last.type}` : "Tema 1 · Fundamentos de C++";
-  return intro("Aula de AED I","Algoritmia en <em>C++</em>","Aprende con un ejemplo, predice qué hace y ponlo a prueba escribiendo C++.",true,true)
-    + `<div class="homestart"><section class="studyhero"><div class="eyebrow">${last?"Tu última actividad":"Empieza aquí"}</div><h2>${E(title)}</h2><p>${E(notes)}</p>${btn(label,last?.url||href("leccion",0,0),true)}</section><div class="shortcuts">${row("Practicar ejercicios","Busca por tema, por operación o por borrador.",href("taller"),"{}")}${row("Repaso equilibrado","Dos problemas distintos con el mismo peso.",href("parejas"),"⇄")}${row("Repasar un tema","Completa y ordena código en un bloque concreto.",href("repasos"),"↺")}</div></div>
+  return intro("Aula de AED I","Algoritmia en <em>C++</em>","Estudia los seis temas de clase con explicaciones desde cero, ejemplos pequeños y ejercicios de programación.",true,true)
+    + `<div class="homestart"><section class="studyhero"><div class="eyebrow">${last?"Tu última actividad":"Empieza aquí"}</div><h2>${E(title)}</h2><p>${E(notes)}</p>${btn(label,last?.url||href("leccion",0,0),true)}</section><div class="shortcuts">${row("Practicar ejercicios","Encuentra un ejercicio por tema u operación.",href("taller"),"{}")}${row("Repaso equilibrado","Combina una variante de examen con otra operación del temario.",href("parejas"),"⇄")}${row("Repasar un tema","Completa y ordena código de un tema que ya has visto.",href("repasos"),"↺")}</div></div>
     <div class="sectionhead"><h2>Los seis temas del curso</h2><small>En el orden de clase</small></div><div class="grid">${courses.map(moduleCard).join("")}</div>
     <details class="lab"><summary>Probar una búsqueda binaria paso a paso</summary><p>Busca el 23 y observa qué mitad del array se descarta en cada comparación.</p><div class="heroplot" id="binary" aria-live="polite"></div></details>`;
 }
@@ -5372,8 +6074,14 @@ function topicPage(){
 function linked(t,i){let match=t.exercises.findIndex(x=>x.lesson===i);if(match>=0)return match;return DATA.maps[topic]?.[i]??Math.min(i,t.exercises.length-1)}
 function studySteps(lessonIndex, phase){
   const ex=linked(courses[topic],lessonIndex);
-  const steps=[["Ejemplo",href("leccion",topic,lessonIndex)],["Traza",href("leccion",topic,lessonIndex,"traza")],["Código",href("ejercicio",topic,ex,"desde",lessonIndex)]];
-  return `<nav class="studysteps" aria-label="Pasos de la lección">${steps.map(([name,url],n)=>`<a href="${url}" ${n===phase?'aria-current="step"':""}><span>${n+1}</span> ${name}</a>`).join("")}</nav>`;
+  const steps = [
+    ["Entender", "Lee el ejemplo", href("leccion", topic, lessonIndex)],
+    ["Predecir", "Sigue el código", href("leccion", topic, lessonIndex, "traza")],
+    ["Programar", "Escribe tu solución", href("ejercicio", topic, ex, "desde", lessonIndex)]
+  ];
+  return `<nav class="studysteps" aria-label="Pasos de la lección">${steps.map(([name, description, url], n) =>
+    `<a href="${url}" ${n === phase ? 'aria-current="step"' : ""}><span>${n + 1}</span><b>${name}</b><small>${description}</small></a>`
+  ).join("")}</nav>`;
 }
 
 function lesson(){
@@ -5382,13 +6090,33 @@ function lesson(){
   const ref=sourceFor(topic,l.ref);
   const exerciseURL=href("ejercicio",topic,linked(t,idx),"desde",idx);
   const back=`<a class="backlink" href="#tema/${topic}">‹ ${E(meta.short[topic])}</a>`;
-  const heading=intro("Lección "+(idx+1)+" de "+t.lessons.length,l.title,onQuiz?"":l.idea);
-  const example=`<section class="article"><h2>Ejemplo en C++</h2>${codebox(l.code)}<h3>Paso a paso</h3><ol class="steps">${l.walk.map(s=>`<li>${E(s)}</li>`).join("")}</ol><p class="info">${E(l.cost)}</p></section>
-    <div class="toolbar">${btn("Predecir el resultado",href("leccion",topic,idx,"traza"),true)}${btn("Ir al ejercicio",exerciseURL)}</div>`;
-  const quiz=`<section class="article"><h2>${E(l.question)}</h2>${codebox(l.code)}<div class="choices">${l.options.map((o,i)=>`<button data-choice="${i}" class="choice ${ans===i?(ans===l.correct?"good":"bad"):""}">${String.fromCharCode(65+i)}. ${E(o)}</button>`).join("")}</div><div class="result" aria-live="polite">${ans===undefined?"":ans===l.correct?"✓ Correcto. "+E(l.why):"Vuelve al código y sigue sus instrucciones en orden. Puedes intentarlo otra vez."}</div></section>
-    <div class="toolbar">${btn("Escribir mi código",exerciseURL,true)}${btn("Volver al ejemplo",href("leccion",topic,idx))}</div>`;
-  return `<div class="reader">${back}${heading}${studySteps(idx,onQuiz?1:0)}${onQuiz?quiz:example}
-    <div class="lessonfoot"><button class="filter" id="read">${state.done.includes(k)?"✓ Lección leída":"Marcar como leída"}</button>${ref?linklabel("Fuente de clase",gh(ref.p)):""}</div></div>`;
+  const [plain, trace, mistake] = DATA.explanations[topic][idx];
+  const heading = intro("Lección " + (idx + 1) + " de " + t.lessons.length, l.title, "");
+  const example = `<section class="lesson-section lesson-basics">
+    <h2>Desde cero</h2><p>${studyText(plain)}</p>
+  </section>
+  <section class="lesson-section">
+    <h2>El ejemplo, paso a paso</h2>
+    <h3>Sigue el ejemplo con estos datos</h3><p>${studyText(trace)}</p>
+    ${lessonCode(l.code)}
+    <h3>Qué hace el código</h3><ol class="lesson-walk">${l.walk.map(s => `<li>${studyText(s)}</li>`).join("")}</ol>
+  </section>
+  <section class="lesson-section lesson-warning"><h2>Error típico</h2><p>${studyText(mistake)}</p></section>
+  <details class="lesson-notes"><summary>Resumen y detalle técnico</summary><p>${studyText(l.idea)}</p><p>${studyText(l.cost)}</p></details>
+  <div class="lesson-action"><div><h2>Ahora inténtalo tú</h2><p>Lee el código y predice qué ocurre antes de escribir tu propia versión.</p></div>${btn("Predecir qué ocurre →", href("leccion", topic, idx, "traza"), true)}</div>`;
+  const quiz = `<section class="lesson-section lesson-quiz"><h2>${E(l.question)}</h2>
+    <p>Sigue una instrucción cada vez. Si cambian datos o enlaces, apunta cómo quedan tras cada paso.</p>
+    ${lessonCode(l.code)}<div class="choices">${l.options.map((o, i) => `<button data-choice="${i}" class="choice ${ans === i ? (ans === l.correct ? "good" : "bad") : ""}">${String.fromCharCode(65 + i)}. ${E(o)}</button>`).join("")}</div>
+    <div class="result" aria-live="polite">${ans === undefined ? "" : ans === l.correct ? "✓ Correcto. " + studyText(l.why) : "Prueba otra vez. Sigue los valores o los enlaces desde el estado inicial."}</div></section>
+    <div class="lesson-action"><div><h2>Pruébalo escribiendo C++</h2><p>Practica la misma idea con el ejercicio de esta lección.</p></div>${btn("Abrir el ejercicio →", exerciseURL, true)}</div>`;
+  const preceding = t.lessons[idx - 1];
+  const following = t.lessons[idx + 1];
+  return `<article class="reader lesson-reader">${back}${heading}${studySteps(idx, onQuiz ? 1 : 0)}${onQuiz ? quiz : example}
+    <div class="lessonfoot"><button class="filter" id="read">${state.done.includes(k) ? "✓ Lección leída" : "Marcar como leída"}</button>${ref ? linklabel("Material de clase", gh(ref.p)) : ""}</div>
+    <nav class="lesson-pager" aria-label="Cambiar de lección">
+      ${preceding ? row(preceding.title, "Lección anterior", href("leccion", topic, idx - 1), "←") : row("Índice del tema", "Ver todas las lecciones", href("tema", topic), "☰")}
+      ${following ? row(following.title, "Siguiente lección", href("leccion", topic, idx + 1), "→") : row("Repasar el tema", "Práctica del bloque", href("repaso", topic), "→")}
+    </nav></article>`;
 }
 
 function lessonOrigin(){
